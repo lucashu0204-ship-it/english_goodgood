@@ -1,6 +1,7 @@
 {
-  "name": "素季英單",
-  "short_name": "素季英單",
+  "name": "素季學習",
+  "short_name": "素季學習",
+  "description": "離線雙科學習整合入口：素季英單 ＋ 素季數A（IndexedDB 附圖 ＋ 離線函數繪圖）",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
