@@ -1,7 +1,7 @@
 {
   "name": "素季學習",
   "short_name": "素季學習",
-  "description": "英單與數A 離線學習工具（含 IndexedDB 附圖與離線函數繪圖）",
+  "description": "英單、數A與高中化學學習工具 v6（離線錯題管理、複習與化學速查）",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

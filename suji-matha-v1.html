@@ -24,6 +24,8 @@
     var resolved = mode==='black'?'black':(dark?'dark':'light');
     document.documentElement.setAttribute('data-theme', resolved);
     if(p&&p.size){var s=+p.size;if(s>=13&&s<=22)document.documentElement.style.fontSize=s+'px';}
+    var fm={default:'"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif',sans:'"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif',serif:'"Noto Serif TC","Songti TC","PMingLiU","Mincho",Georgia,serif',kai:'"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi","Noto Serif TC",Georgia,serif',round:'"Huninn","Hiragino Maru Gothic ProN","Microsoft JhengHei UI","PingFang TC","Arial Rounded MT Bold","Trebuchet MS","Noto Sans TC",sans-serif',mono:'ui-monospace,"SFMono-Regular",Menlo,Consolas,"Noto Sans TC","Microsoft JhengHei",monospace'};
+    if(p&&p.font&&fm[p.font]){document.documentElement.style.setProperty('--font-body',fm[p.font]);document.documentElement.style.setProperty('--font-head',fm[p.font]);}
   }catch(e){}
 })();
 </script>
@@ -180,6 +182,7 @@ input[type="range"]{padding:4px 0;background:transparent;border:0;accent-color:v
 .fnote{font-size:.84rem;opacity:.88;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.07);max-width:95%}
 
 .rate4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.rate4.wr-rate3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:440px){.rate4{grid-template-columns:repeat(2,1fr)}}
 .rate-btn{padding:10px 6px;border-radius:12px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700}
 .rate-btn:active{transform:translateY(2px)}
@@ -198,6 +201,7 @@ input[type="range"]{padding:4px 0;background:transparent;border:0;accent-color:v
 .tag.info{background:var(--infobg);border-color:var(--info);color:var(--info)}
 .tag-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
+.stack{display:grid;gap:6px}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-size:.82rem;color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
 
@@ -653,19 +657,233 @@ input:focus,select:focus,textarea:focus{
 .g-stat-box{border-radius:10px !important;background:var(--surf);font-variant-numeric:tabular-nums}
 .word .zh, .fback .ans, .q, #wd-timer, .g-readout{font-variant-numeric:tabular-nums}
 
+
+/* ===== Suji Study Hub v5 Polish & Shared Font Picker ===== */
+:root{
+  --r-card:20px;
+  --r-ctl:12px;
+  --shadow-card:0 1px 2px rgba(15,23,42,.04),0 8px 24px -14px rgba(15,23,42,.12);
+  --shadow-card-hov:0 2px 4px rgba(15,23,42,.05),0 14px 32px -14px rgba(15,23,42,.18);
+  --shadow-hero:0 12px 32px -16px rgba(15,23,42,.16),inset 0 1px 0 rgba(255,255,255,.72);
+  --card-hl:inset 0 1px 0 rgba(255,255,255,.75);
+}
+[data-theme="dark"]{
+  --shadow-card:0 1px 2px rgba(0,0,0,.32),0 10px 28px -14px rgba(0,0,0,.55);
+  --shadow-card-hov:0 2px 6px rgba(0,0,0,.38),0 16px 34px -14px rgba(0,0,0,.68);
+  --shadow-hero:0 14px 34px -16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
+  --card-hl:inset 0 1px 0 rgba(255,255,255,.05);
+}
+[data-theme="black"]{
+  --shadow-card:none;
+  --shadow-card-hov:none;
+  --shadow-hero:none;
+  --card-hl:inset 0 1px 0 rgba(255,255,255,.06);
+}
+html,body,button,input,select,textarea{font-family:var(--font-body)}
+h1,h2,h3,.pv-en,.pv-title,.ring b,.mini-st b,.stat b{font-family:var(--font-head)}
+body{
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+.wrap{padding-top:16px;padding-bottom:44px}
+header{
+  padding:10px 2px 14px;
+  gap:12px;
+  align-items:center;
+}
+.hactions{display:flex;gap:7px;align-items:center;flex-shrink:0}
+header .icon, .hactions .icon{
+  width:40px;height:40px;border-radius:12px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  box-shadow:var(--card-hl),0 1px 2px rgba(15,23,42,.04);
+  display:grid;place-items:center;
+  transition:transform .16s ease,border-color .16s ease,background-color .16s ease,color .16s ease;
+}
+header .icon:hover,.hactions .icon:hover{
+  border-color:color-mix(in srgb,var(--acc) 45%,var(--line));
+  background:color-mix(in srgb,var(--acc) 6%,var(--card));
+  color:var(--acc);
+}
+header .icon:active,.hactions .icon:active{transform:scale(.95)}
+
+.hero{
+  border-radius:22px !important;
+  box-shadow:var(--shadow-hero) !important;
+  border:1px solid color-mix(in srgb,var(--acc) 16%,var(--line)) !important;
+  background-image:radial-gradient(ellipse 68% 95% at 10% 10%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 65%),linear-gradient(135deg,var(--hero1),var(--hero2)) !important;
+  padding:20px 20px !important;
+}
+.panel,.app-card{
+  border-radius:var(--r-card) !important;
+  box-shadow:var(--shadow-card) !important;
+  border-color:var(--line) !important;
+}
+.panel{padding:18px 18px}
+.panel + .panel{margin-top:14px}
+.panel h2{
+  font-size:.98rem;
+  font-weight:700;
+  letter-spacing:-0.01em;
+  color:var(--ink);
+  margin:0 0 12px;
+}
+.app-card{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--card) 96%,transparent),var(--card));
+  box-shadow:var(--shadow-card),var(--card-hl) !important;
+  transition:transform .18s ease,box-shadow .2s ease,border-color .18s ease;
+}
+.app-card:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-card-hov),var(--card-hl) !important;
+}
+.empty{
+  border:1px dashed color-mix(in srgb,var(--mute) 32%,var(--line));
+  border-radius:14px;
+  padding:18px 14px;
+  background:color-mix(in srgb,var(--surf) 55%,transparent);
+}
+
+/* Smooth tab transition */
+@keyframes v5Fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+section:not([hidden]){animation:v5Fade .2s ease both}
+@media(prefers-reduced-motion:reduce){section:not([hidden]){animation:none}}
+
+/* Shared tabs refinement */
+nav.tabs{
+  padding:4px;
+  border-radius:14px;
+  background:color-mix(in srgb,var(--surf) 88%,var(--card));
+  border:1px solid var(--line);
+  gap:4px;
+}
+nav.tabs .tab{
+  border-radius:10px;
+  font-weight:600;
+  letter-spacing:.01em;
+  transition:background-color .16s ease,color .16s ease,box-shadow .16s ease;
+}
+nav.tabs .tab[aria-selected="true"]{
+  box-shadow:0 1px 3px rgba(15,23,42,.08);
+}
+
+/* Subtle clean footer */
+.hub-foot{
+  margin-top:24px;
+  padding:14px 8px 4px;
+  text-align:center;
+  font-size:.78rem;
+  color:var(--mute);
+  line-height:1.6;
+  border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);
+}
+
+/* Unified Font Picker + Preview + Collapsible Details */
+.font-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(max-width:380px){.font-grid{grid-template-columns:1fr}}
+.fbtn{
+  padding:11px 12px;border-radius:13px;border:1px solid var(--line);
+  background:var(--surf);color:var(--ink);text-align:left;
+  display:flex;flex-direction:column;gap:3px;cursor:pointer;
+  transition:border-color .15s ease,background-color .15s ease,transform .12s ease;
+}
+.fbtn:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.fbtn:active{transform:scale(.98)}
+.fbtn b{font-size:1.02rem;font-weight:700;line-height:1.3}
+.fbtn span{font-size:.76rem;color:var(--mute);line-height:1.35}
+.fbtn[aria-pressed="true"]{
+  border-color:var(--acc);
+  box-shadow:inset 0 0 0 1px var(--acc);
+  background:color-mix(in srgb,var(--acc) 10%,var(--card));
+}
+.fbtn[aria-pressed="true"] b{color:var(--acc)}
+.chk-line{
+  display:flex;gap:8px;align-items:flex-start;
+  font-size:.82rem;line-height:1.5;color:var(--mute);
+  margin-top:10px;cursor:pointer;
+}
+.chk-line input{width:auto;margin-top:3px;accent-color:var(--acc);flex-shrink:0}
+.preview-box{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:13px 15px;
+  background:var(--surf);
+  margin-top:6px;
+}
+.preview-box .pv-en,.preview-box .pv-title{
+  font:700 1.28rem/1.35 var(--font-head);
+  color:var(--ink);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.preview-box .pv-zh{font-size:.94rem;color:var(--ink);margin-top:3px}
+.preview-box .pv-ex{font-size:.83rem;color:var(--mute);margin-top:4px;line-height:1.5}
+.preview-box .tag{
+  display:inline-flex;align-items:center;
+  font-size:.72rem;font-weight:600;
+  padding:2px 8px;border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--card);color:var(--mute);
+}
+.m-sec{margin-bottom:16px}
+.m-sec:last-of-type{margin-bottom:14px}
+.modal{border-radius:22px !important;box-shadow:0 24px 64px -20px rgba(15,23,42,.42) !important}
+details.v5-det{
+  margin-top:10px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:color-mix(in srgb,var(--surf) 65%,transparent);
+  padding:0 12px;
+}
+details.v5-det summary{
+  padding:9px 0;
+  font-size:.82rem;font-weight:600;color:var(--mute);
+  cursor:pointer;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;
+}
+details.v5-det summary::-webkit-details-marker{display:none}
+details.v5-det summary::after{content:"▾";font-size:.85rem;transition:transform .16s ease}
+details.v5-det[open] summary::after{transform:rotate(180deg)}
+details.v5-det .det-body{padding:0 0 10px;font-size:.8rem;color:var(--mute);line-height:1.6}
+.btns-2col{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.btns-2col .btn{width:100%;min-width:0;margin:0}
+.btn-full{width:100%;margin-top:8px;justify-content:center}
+
+.math-txt{font-family:var(--font-math)}
+#v-home .btns-3col{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+@media(max-width:420px){#v-home .btns-3col{grid-template-columns:1fr 1fr}#v-home .btns-3col .btn:first-child{grid-column:1/-1}}
+#v-home .btns-3col .btn{min-width:0;width:100%}
+#ai-mode-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.unit-grid{gap:8px}
+.unit-card{border-radius:14px}
+
+/* v6: KaTeX formula display polish */
+.katex-display{margin:.15em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;max-width:100%}
+.katex{font-size:1.06em;color:inherit}
+#fc-expr.katex-rendered{font-size:1.25rem;line-height:1.5;max-width:100%;overflow-x:auto;padding:4px 2px}
+.ft-fb-line{margin-top:4px;line-height:1.55}
+.ft-fb-line:first-child{margin-top:0}
+.ft-fb-tex{margin-top:2px;overflow-x:auto;max-width:100%;padding:2px 0}
+.fm-expr-view.katex-rendered{font-size:1.02rem;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.fm-tex-prev{margin-top:6px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line);overflow-x:auto;color:var(--ink)}
 </style>
+<!-- 若要完全斷網使用 KaTeX 與 fflate，請將對應檔案放到 ./vendor/ 並取消下方註解 -->
+<!-- <link rel="stylesheet" href="./vendor/katex/katex.min.css"> -->
+<!-- <script src="./vendor/katex/katex.min.js"></script> -->
+<!-- <script src="./vendor/fflate.min.js"></script> -->
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
       <h1>素季數A</h1>
-      <p class="sub" id="sub">公式默寫 · 錯題附圖 · 離線繪圖</p>
+      <p class="sub" id="sub">公式默寫 · 錯題附圖 · 函數繪圖 · 離線刷題</p>
     </div>
     <div class="hactions">
       <a class="icon" href="./index.html" aria-label="返回素季學習入口" title="返回總入口"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg></a>
       <button class="icon" id="btn-backup" aria-label="備份與資料管理" title="備份與資料管理"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></button>
-      <button class="icon" id="btn-look" aria-label="外觀與字級設定" title="外觀與字級設定"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="12" r="1"/><circle cx="8" cy="12" r="1"/><circle cx="12" cy="16" r="1"/></svg></button>
+      <button class="icon" id="btn-look" aria-label="外觀與字體設定" title="外觀與字體設定"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="12" r="1"/><circle cx="8" cy="12" r="1"/><circle cx="12" cy="16" r="1"/></svg></button>
       <button class="icon" id="btn-theme" aria-label="切換淺色或深色" title="切換淺色／深色"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
   </header>
@@ -675,7 +893,7 @@ input:focus,select:focus,textarea:focus{
     <button class="tab" data-t="formulas" aria-selected="false">公式</button>
     <button class="tab" data-t="wrong" aria-selected="false">錯題</button>
     <button class="tab" data-t="graph" aria-selected="false">繪圖</button>
-    <button class="tab" data-t="ai" aria-selected="false">AI</button>
+    <button class="tab" data-t="ai" aria-selected="false">題庫</button>
   </nav>
 
   <!-- ================= HOME ================= -->
@@ -695,10 +913,10 @@ input:focus,select:focus,textarea:focus{
         <div class="stat"><b id="st-today">0</b><span>今日完成</span></div>
         <div class="stat"><b id="st-stub">0</b><span>頑固錯題</span></div>
       </div>
-      <div class="btns">
+      <div class="btns-3col">
         <button class="btn" id="go-formulas">默寫公式</button>
         <button class="btn info" id="go-wrong">重練錯題</button>
-        <button class="btn ghost" id="go-ai">AI 刷題</button>
+        <button class="btn ghost" id="go-ai">刷題練習</button>
       </div>
     </div>
 
@@ -821,6 +1039,11 @@ input:focus,select:focus,textarea:focus{
           <div id="fm-pad"></div>
         </div>
         <div class="mb">
+          <label for="fm-tex">LaTeX 排版公式（選填，KaTeX 載入時優先美化顯示）<span id="katex-status" class="hint" style="float:right;margin:0"></span></label>
+          <input id="fm-tex" class="math-in" placeholder="例如：d = \frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}">
+          <div class="fm-tex-prev" id="fm-tex-prev" hidden></div>
+        </div>
+        <div class="mb">
           <label for="fm-alt">其他可接受寫法（選填，用 || 分隔）</label>
           <input id="fm-alt" class="math-in" placeholder="例如：1-2sin²θ || cos²θ-sin²θ">
         </div>
@@ -846,6 +1069,16 @@ input:focus,select:focus,textarea:focus{
 
   <!-- ================= WRONG QUESTIONS ================= -->
   <section id="v-wrong" hidden>
+    <div class="panel" id="wr-overview">
+      <div class="bar"><h2 style="margin:0;color:var(--ink)">錯題複習總覽</h2><span class="tag warn" id="wr-due-count">今日待複習 0 題</span></div>
+      <div class="btns"><button class="btn" id="wr-start-due">開始今日重做</button><button class="btn ghost" id="wr-sprint">考前衝刺檢視</button></div>
+      <div class="g2eq stk" style="margin-top:10px">
+        <div><label for="wr-stats-range">錯因統計範圍</label><select id="wr-stats-range"><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="all">全部</option></select><div id="wr-error-stats" class="stack" style="margin-top:8px"></div></div>
+        <div><label>高頻錯誤觀念</label><div id="wr-concept-stats" class="stack" style="margin-top:8px"></div></div>
+      </div>
+      <div id="wr-concept-alerts" class="stack" style="margin-top:10px"></div>
+      <div id="wr-concept-cards" class="stack" style="margin-top:8px"></div>
+    </div>
     <div class="panel">
       <div class="seg seg2" id="wr-mode-seg">
         <button data-wm="drill" aria-pressed="true">錯題重練</button>
@@ -891,7 +1124,7 @@ input:focus,select:focus,textarea:focus{
         <div class="btns">
           <button class="btn" id="wd-submit">核對答案</button>
           <button class="btn ghost" id="wd-key-btn"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg> 解題提示</button>
-          <button class="btn ghost" id="wd-sol-btn"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg> 完整詳解</button>
+          <button class="btn ghost" id="wd-sol-btn">揭曉答案與解析</button>
         </div>
 
         <div id="wd-key-box" class="fb info" hidden></div>
@@ -899,21 +1132,20 @@ input:focus,select:focus,textarea:focus{
         <div id="wd-sol-box" class="fb info" hidden></div>
 
         <div id="wd-err-edit" style="margin-top:10px" hidden>
-          <label>更新此題錯因標籤（可複選）</label>
+          <label>更新主要錯因</label>
           <div class="chips" id="wd-err-chips"></div>
         </div>
 
-        <div class="rate4" id="wd-rate" hidden>
-          <button class="rate-btn r-again" data-wq="1">還是錯<span>10 分鐘後</span></button>
-          <button class="rate-btn r-hard" data-wq="2">看提示才對<span id="wd-iv2">6 小時</span></button>
-          <button class="rate-btn r-good" data-wq="3">對但偏慢<span id="wd-iv3">1 天</span></button>
-          <button class="rate-btn r-easy" data-wq="4">秒殺<span id="wd-iv4">4 天</span></button>
+        <div class="rate4 wr-rate3" id="wd-rate" hidden>
+          <button class="rate-btn r-again" data-wq="fail">不會／答錯<span>D+1，今天可重練</span></button>
+          <button class="rate-btn r-hard" data-wq="fuzzy">模糊／需提示<span>回到 D+1</span></button>
+          <button class="rate-btn r-good" data-wq="good">獨立答對<span>推進複習階梯</span></button>
         </div>
         <div class="btns" id="wd-next-wrap" hidden>
           <button class="btn" id="wd-next">下一題 →</button>
         </div>
       </div>
-      <div id="wd-empty" class="empty" hidden>目前這個練習池沒有錯題，你可以到「新增與管理」建立錯題，或從 AI 題庫一鍵加入！</div>
+      <div id="wd-empty" class="empty" hidden>目前這個練習池沒有錯題，你可以到「新增與管理」建立錯題，或從「題庫」一鍵加入！</div>
     </div>
 
     <!-- Add & Manage Wrong Questions -->
@@ -935,7 +1167,7 @@ input:focus,select:focus,textarea:focus{
             <label for="w-src">來源</label>
             <select id="w-src">
               <option>歷屆</option><option>北模</option><option>中模</option>
-              <option>全模</option><option>段考</option><option>講義</option><option>AI題庫</option>
+              <option>全模</option><option>段考</option><option>講義</option><option value="AI題庫">收藏題庫</option>
             </select>
           </div>
         </div>
@@ -979,18 +1211,22 @@ input:focus,select:focus,textarea:focus{
         </div>
 
         <div class="mb">
-          <label for="w-key">破題一句話（選填，練習時可先偷看這句）</label>
-          <input id="w-key" class="math-txt" placeholder="例如：先把平面式化一般式，發現法向量長度剛好是 3">
+          <label>主要錯因（選填，先選最主要的一項）</label>
+          <div class="chips" id="w-primary-chips"></div>
+          <label style="margin-top:8px">次要錯因（選填）</label>
+          <div class="chips" id="w-secondary-chips"></div>
         </div>
-
         <div class="g2eq stk">
-          <div><label for="w-sol">完整詳解（選填）</label><textarea id="w-sol" rows="2" class="math-txt" placeholder="分步計算與關鍵式子"></textarea></div>
-          <div><label for="w-pitfall">易錯提醒（選填）</label><textarea id="w-pitfall" rows="2" placeholder="例如：常數項移項忘記變號"></textarea></div>
+          <div><label for="w-blocker">卡點一句話（選填）</label><input id="w-blocker" placeholder="當時為什麼選錯／卡在哪一步？"></div>
+          <div><label for="w-key">解題切入點（選填）</label><input id="w-key" class="math-txt" placeholder="看到什麼線索，就想到哪個方法？"></div>
         </div>
-
+        <div class="g2eq stk">
+          <div><label for="w-variant">同類變形提醒（選填）</label><input id="w-variant" placeholder="相反條件或容易混淆的陷阱"></div>
+          <div><label for="w-concept">觀念分組（選填）</label><input id="w-concept" placeholder="例如：點到平面距離"></div>
+        </div>
         <div class="mb">
-          <label>錯誤原因標籤（可複選）</label>
-          <div class="chips" id="w-err-chips"></div>
+          <label for="w-sol">完整詳解（選填）</label><textarea id="w-sol" rows="2" class="math-txt" placeholder="分步計算與關鍵式子"></textarea>
+          <label for="w-pitfall" style="margin-top:8px">易錯提醒（選填）</label><textarea id="w-pitfall" rows="2" placeholder="例如：常數項移項忘記變號"></textarea>
         </div>
 
         <div class="btns">
@@ -1008,7 +1244,19 @@ input:focus,select:focus,textarea:focus{
           <select id="wf-ch"></select>
           <select id="wf-err"></select>
         </div>
+        <div class="g3eq stk" style="margin-top:8px">
+          <select id="wf-level"><option value="all">所有燈號</option><option value="red">🔴 紅燈</option><option value="yellow">🟡 黃燈</option><option value="green">🟢 綠燈／已畢業</option></select>
+          <select id="wf-due"><option value="all">到期狀態：全部</option><option value="due">只看今日到期</option><option value="future">只看未到期</option></select>
+          <label class="chk"><input type="checkbox" id="wf-archived">顯示已畢業</label>
+        </div>
         <ul class="list" id="w-list"></ul>
+      </div>
+      <div class="panel" id="concept-editor" hidden>
+        <h2 id="concept-title">觀念彙整卡</h2>
+        <p class="hint" id="concept-related"></p>
+        <label for="concept-traps">共通陷阱</label><textarea id="concept-traps" rows="2"></textarea>
+        <label for="concept-method" style="margin-top:8px">通用解法</label><textarea id="concept-method" rows="2"></textarea>
+        <div class="btns"><button class="btn" id="concept-save">儲存彙整卡</button><button class="btn ghost" id="concept-cancel">取消</button></div>
       </div>
     </div>
   </section>
@@ -1103,14 +1351,13 @@ input:focus,select:focus,textarea:focus{
     <div class="panel">
       <div class="seg" id="ai-mode-seg">
         <button data-am="gen" aria-pressed="true">離線出題</button>
-        <button data-am="api" aria-pressed="false">AI 生成</button>
         <button data-am="imp" aria-pressed="false">匯入／收藏</button>
       </div>
     </div>
 
     <!-- Offline Procedural Generator -->
     <div class="panel" id="ap-gen">
-      <h2>離線即時出題引擎（免網路、免 API Key）</h2>
+      <h2>離線即時出題（U02–U14）</h2>
       <p class="hint" style="margin:0 0 10px">每次隨機抽參數並精確計算答案與詳解，答錯可一鍵加入錯題本反覆練。</p>
       <div class="g2eq" style="margin-bottom:0">
         <div>
@@ -1159,76 +1406,11 @@ input:focus,select:focus,textarea:focus{
       </div>
     </div>
 
-    <!-- BYOK AI API Generator -->
-    <div class="panel" id="ap-api" hidden>
-      <h2>AI API 動態出題（金鑰僅存本機）</h2>
-      <details class="adv-box" open id="ai-cfg-box">
-        <summary>API 連線設定（預設不內建金鑰，不會上傳到任何第三方中繼）</summary>
-        <div style="margin-top:10px">
-          <div class="g2eq stk">
-            <div>
-              <label for="ai-provider">服務類型</label>
-              <select id="ai-provider">
-                <option value="gemini">Google Gemini API</option>
-                <option value="openai">OpenAI 相容介面（如 OpenAI／OpenRouter）</option>
-              </select>
-            </div>
-            <div>
-              <label for="ai-model">模型名稱</label>
-              <input id="ai-model" value="gemini-2.5-flash" placeholder="依你的可用模型調整">
-            </div>
-          </div>
-          <div class="mb" id="ai-base-wrap" hidden>
-            <label for="ai-base">API Endpoint URL</label>
-            <input id="ai-base" placeholder="https://api.openai.com/v1/chat/completions">
-          </div>
-          <div class="mb">
-            <label for="ai-key">API Key（只儲存在你的瀏覽器 localStorage）</label>
-            <input id="ai-key" type="password" autocomplete="off" placeholder="貼上你的金鑰…">
-          </div>
-          <div class="btns" style="margin-top:6px">
-            <button class="btn ghost sm" id="ai-cfg-save">儲存設定</button>
-            <button class="btn bad sm" id="ai-cfg-clear">清除金鑰</button>
-          </div>
-          <p class="hint">提醒：若之後將網頁部署至公開空間，切勿把自己的金鑰寫死在 HTML 原始碼裡；維持「由使用者各自在設定填入」最安全。沒有 API Key 也可改用「離線出題」或「匯入／收藏」分頁的 Prompt 貼上法。</p>
-        </div>
-      </details>
-
-      <div style="margin-top:14px">
-        <div class="g3eq stk">
-          <div><label for="aa-ch">單元</label><select id="aa-ch"></select></div>
-          <div>
-            <label for="aa-type">題型</label>
-            <select id="aa-type">
-              <option value="single">單選題</option>
-              <option value="multi">多選題</option>
-              <option value="fill">選填題</option>
-            </select>
-          </div>
-          <div>
-            <label for="aa-diff">難度</label>
-            <select id="aa-diff">
-              <option>學測偏易（穩拿題）</option>
-              <option selected>學測標準難度</option>
-              <option>學測偏難（鑑別題）</option>
-            </select>
-          </div>
-        </div>
-        <div class="g2">
-          <div><label for="aa-extra">指定考點／補充需求（選填）</label><input id="aa-extra" placeholder="例如：結合生活情境、考點放在正射影與面積"></div>
-          <div><label for="aa-n">題數</label><select id="aa-n"><option value="1">1 題</option><option value="2">2 題</option><option value="3" selected>3 題</option><option value="5">5 題</option></select></div>
-        </div>
-        <div class="btns"><button class="btn" id="aa-go">產生題目</button></div>
-        <p class="hint" id="aa-status"></p>
-        <div id="aa-res"></div>
-      </div>
-    </div>
-
     <!-- Import JSON & Saved AI Bank -->
     <div id="ap-imp" hidden>
       <div class="panel">
-        <h2>免 API Key：複製 Prompt → 貼回匯入</h2>
-        <p class="hint" style="margin:0 0 8px">點下方複製指令，貼到任何 AI 對話視窗產生學測數 A 題目，再將回傳的 JSON 貼到下方匯入收藏庫。</p>
+        <h2>匯入外部題目（JSON）</h2>
+        <p class="hint" style="margin:0 0 10px">可先複製出題指令產生 JSON 題組，再貼回下方匯入收藏題庫（完全免 API Key）。</p>
         <div class="g2eq stk">
           <div><label for="imp-ch">Prompt 目標單元</label><select id="imp-ch"></select></div>
           <div><label for="imp-n">要求題數</label><select id="imp-n"><option value="2">2 題</option><option value="3" selected>3 題</option><option value="5">5 題</option></select></div>
@@ -1238,30 +1420,31 @@ input:focus,select:focus,textarea:focus{
         </div>
         <textarea id="ai-paste" rows="5" class="math-txt" placeholder='貼上 JSON 陣列，例如：[{"chapter":"U10","type":"single","prompt":"...","options":["..."],"answer":"B","keyIdea":"...","solution":"..."}]'></textarea>
         <div class="btns">
-          <button class="btn" id="ai-parse-btn">匯入 AI 題庫</button>
+          <button class="btn" id="ai-parse-btn">匯入到收藏題庫</button>
         </div>
       </div>
 
       <div class="panel">
         <div class="bar" style="margin-bottom:8px">
-          <h2 style="margin:0;color:var(--ink)">收藏的 AI 題庫（<span id="ai-saved-cnt">0</span>）</h2>
+          <h2 style="margin:0;color:var(--ink)">收藏題庫（<span id="ai-saved-cnt">0</span>）</h2>
           <button class="btn sm" id="ai-practice-saved">練習收藏題</button>
         </div>
         <ul class="list" id="ai-saved-list"></ul>
       </div>
     </div>
   </section>
+  <footer class="hub-foot">素季數A v6 · 支援 KaTeX 公式排版與 fflate ZIP 備份（離線自動退回） · <a href="./index.html" style="color:inherit">返回總覽</a></footer>
 </div>
 
 <!-- Appearance Modal -->
 <div class="modal-bg" id="lookModal" hidden>
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-hd">
-      <h2>外觀與字級設定</h2>
+      <h2>外觀與字體設定</h2>
       <button class="mini" id="m-x" aria-label="關閉"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="m-sec">
-      <div class="m-lbl">背景模式（與素季英單共用設定）</div>
+      <div class="m-lbl">背景模式（三頁共用）</div>
       <div class="mode-grid" id="m-modes">
         <button class="mbtn" data-mode="light" aria-pressed="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>淺色</span></button>
         <button class="mbtn" data-mode="black" aria-pressed="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="currentColor" stroke="none"/></svg><span>純黑</span></button>
@@ -1283,10 +1466,32 @@ input:focus,select:focus,textarea:focus{
         <label class="pick-wrap"><input type="color" id="m-color-pick" value="#2f5ec4"><span>自訂</span></label>
       </div>
     </div>
+
+    <div class="m-sec">
+      <div class="m-lbl">字體風格</div>
+      <div class="font-grid" id="m-fonts"></div>
+      <label class="chk-line">
+        <input type="checkbox" id="m-online-font"><span>有網路時載入 Noto 繁中網路字體（離線自動退回系統字體）</span>
+      </label>
+    </div>
     <div class="m-sec">
       <div class="m-lbl">字體大小 <span id="m-size-val">16 px</span></div>
-      <input type="range" id="m-size" min="13" max="22" step="1" value="16">
+      <input type="range" id="m-size" min="13" max="22" step="1" value="16" aria-label="字體大小">
+      <div class="bar" style="font-size:.76rem;color:var(--mute);margin-top:4px"><span>小 (13)</span><span>標準 (16)</span><span>特大 (22)</span></div>
     </div>
+    <div class="m-sec">
+      <div class="m-lbl">即時預覽</div>
+      <div class="preview-box">
+        <div class="pv-title">素季數A <span class="tag">U03 多項式</span></div>
+        <div class="pv-zh">二次函數頂點式與點到直線距離</div>
+        <div class="pv-ex math-txt">f(x) = a(x − h)² + k ｜ d = |ax₀ + by₀ + c| / √(a² + b²)</div>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:0">
+      <button class="btn ghost" id="m-reset" type="button">重設預設</button>
+      <button class="btn" id="m-close" type="button">完成</button>
+    </div>
+
   </div>
 </div>
 
@@ -1300,15 +1505,20 @@ input:focus,select:focus,textarea:focus{
     <div class="m-sec">
       <div class="m-lbl">文字資料（localStorage）<span id="b-usage">計算中…</span></div>
       <div class="m-lbl">錯題附圖（IndexedDB）<span id="b-idb">計算中…</span></div>
-      <p class="hint">錯題照片已改存於容量更大的 <strong>IndexedDB</strong>（<code>suji-matha-media</code>），直接存原始壓縮 <code>Blob</code>，不再佔用 <code>localStorage</code> 的 5 MB 額度。所有備份皆會自動排除 <code>matha-ai-cfg</code>（API Key）。<br>換裝置搬家請使用「完整含圖備份」；平日快速備份或雙科合併可選「純文字備份」。</p>
+      <div class="m-lbl">含圖打包引擎<span id="b-zip-status">偵測中…</span></div>
+      <p class="hint" style="margin:6px 0 0">換機搬家請選「完整含圖備份」；平日快速備份或雙科合併可選「純文字 JSON」。</p>
+      <details class="v5-det">
+        <summary>儲存空間與附圖說明</summary>
+        <div class="det-body">錯題照片存於容量較大的 <strong>IndexedDB</strong>（<code>suji-matha-media</code>），不佔用 <code>localStorage</code> 的 5 MB 額度。完整備份會優先使用 <code>fflate 0.8.4</code> 打包成二進位 <strong>.zip</strong>（免 Base64 膨脹）；離線未載入時自動退回 v2 JSON。</div>
+      </details>
     </div>
     <div class="btns">
-      <button class="btn" id="b-exp-full">匯出完整含圖備份 (v2)</button>
+      <button class="btn" id="b-exp-full">匯出完整含圖備份 (.zip)</button>
       <button class="btn ghost" id="b-exp">匯出純文字 JSON</button>
     </div>
     <div class="btns">
-      <button class="btn ghost" id="b-imp-btn">匯入備份檔（支援 v1／v2）</button>
-      <input type="file" id="b-imp-in" accept=".json,application/json" hidden>
+      <button class="btn ghost" id="b-imp-btn">匯入備份檔（v1／v2 JSON 或 v3 ZIP）</button>
+      <input type="file" id="b-imp-in" accept=".json,.zip,application/json,application/zip" hidden>
     </div>
     <div class="btns">
       <button class="btn bad sm" id="b-reset-f">重設預設數 A 公式</button>
@@ -1327,7 +1537,7 @@ input:focus,select:focus,textarea:focus{
   var K_WRONGS = 'matha-wrongs';
   var K_AIBANK = 'matha-ai-bank';
   var K_LOG = 'matha-log';
-  var K_AICFG = 'matha-ai-cfg';
+  var K_CONCEPTS = 'matha-wrong-concepts';
 
   // ================= INDEXEDDB MEDIA STORE =================
   var IDB_NAME = 'suji-matha-media';
@@ -1498,7 +1708,7 @@ input:focus,select:focus,textarea:focus{
     {id:'U13',name:'條件機率與貝氏定理'},{id:'U14',name:'矩陣'}
   ];
   var UNIT_MAP = {}; UNITS.forEach(function(u){ UNIT_MAP[u.id] = u.name; });
-  var ERR_TAGS = ['觀念不清','公式忘記','破題卡住','計算粗心','看錯題意','時間不夠','多選漏選／誤選'];
+  var ERR_TAGS = ['觀念盲點','公式／規則混淆','審題漏條件','計算／筆誤','時間不夠'];
 
   var SYM_GROUPS = {
     '常用': ['²','³','ⁿ','√','π','|','/','(',')','[',']','=','±','−','·','×','÷'],
@@ -1507,34 +1717,76 @@ input:focus,select:focus,textarea:focus{
   };
 
   var SEED_FORMULAS = [
-    {id:'f_u01_amgm',ch:'U01',title:'算幾不等式',expr:'(a+b)/2≥√(ab)',alt:['a+b≥2√(ab)'],cond:'a>0, b>0',note:'等號成立於 a=b'},
-    {id:'f_u02_dist',ch:'U02',title:'點到直線的距離公式',expr:'d=|ax₀+by₀+c|/√(a²+b²)',alt:['d=|ax0+by0+c|/√(a²+b²)'],cond:'直線化為 ax+by+c=0，點 P(x₀,y₀)',note:'常數項 c 記得先移到等號同一側'},
-    {id:'f_u03_sym',ch:'U03',title:'三次函數對稱中心的 x 坐標',expr:'x=-b/(3a)',alt:['h=-b/(3a)'],cond:'f(x)=ax³+bx²+cx+d (a≠0)',note:'一次配成 a(x-h)³+p(x-h)+k 形式'},
-    {id:'f_u04_geo',ch:'U04',title:'等比級數求和公式',expr:'Sₙ=a₁(1-rⁿ)/(1-r)',alt:['Sₙ=a₁(rⁿ-1)/(r-1)','Sn=a1(1-rⁿ)/(1-r)'],cond:'公比 r≠1，項數 n',note:'r=1 時要另算 Sₙ=na₁'},
-    {id:'f_u05_reg',ch:'U05',title:'迴歸直線（最適直線）斜率',expr:'m=r·(σ_y/σ_x)',alt:['m=r(σy/σx)','m=r·σy/σx','m=r(sy/sx)'],cond:'相關係數 r，標準差 σ_x、σ_y',note:'直線必通過資料平均點 (μ_x, μ_y)'},
-    {id:'f_u06_cond',ch:'U06',title:'條件機率定義',expr:'P(A|B)=P(A∩B)/P(B)',alt:[],cond:'P(B)>0',note:'分母一定是「已知發生」的事件'},
-    {id:'f_u07_cos',ch:'U07',title:'餘弦定理',expr:'c²=a²+b²-2abcosC',alt:['c²=a²+b²-2ab·cosθ','cosC=(a²+b²-c²)/(2ab)'],cond:'三角形三邊 a, b, c 與夾角 C',note:'注意減號後面有 2 倍乘積'},
-    {id:'f_u07_sin',ch:'U07',title:'正弦定理',expr:'a/sinA=b/sinB=c/sinC=2R',alt:['a/sinA=2R'],cond:'R 為三角形外接圓半徑',note:'看到外接圓半徑立刻想到 2R'},
-    {id:'f_u08_dbl',ch:'U08',title:'餘弦二倍角公式',expr:'cos2θ=2cos²θ-1',alt:['cos2θ=1-2sin²θ','cos2θ=cos²θ-sin²θ'],cond:'任意角 θ',note:'降次積分／解方程式超好用'},
-    {id:'f_u09_log',ch:'U09',title:'對數換底公式',expr:'log_a(b)=log(b)/log(a)',alt:['log_a(b)=logb/loga'],cond:'a>0, a≠1, b>0',note:'底數放分母、真數放分子'},
-    {id:'f_u10_dot',ch:'U10',title:'平面向量內積與夾角',expr:'a·b=|a||b|cosθ',alt:['cosθ=(a·b)/(|a||b|)'],cond:'非零向量 a, b 與夾角 θ',note:'兩向量垂直 ⇔ a·b=0'},
-    {id:'f_u10_cauchy',ch:'U10',title:'二維柯西不等式',expr:'(a₁²+a₂²)(b₁²+b₂²)≥(a₁b₁+a₂b₂)²',alt:['(a²+b²)(c²+d²)≥(ac+bd)²'],cond:'實數 a₁,a₂,b₁,b₂',note:'等號成立於分量成比例'},
-    {id:'f_u11_cross',ch:'U11',title:'空間向量外積長度（面積）',expr:'|u×v|=|u||v|sinθ',alt:['|a×b|=|a||b|sinθ'],cond:'空間向量 u, v 夾角 θ',note:'外積結果同時垂直於 u 與 v'},
-    {id:'f_u12_pdist',ch:'U12',title:'點到平面的距離公式',expr:'d=|ax₀+by₀+cz₀+d|/√(a²+b²+c²)',alt:['d=|ax0+by0+cz0+d|/√(a²+b²+c²)'],cond:'平面 E: ax+by+cz+d=0',note:'兩平行平面距離須先統一 x,y,z 係數'},
-    {id:'f_u13_bayes',ch:'U13',title:'貝氏定理（基本型）',expr:'P(A₁|B)=P(A₁)P(B|A₁)/P(B)',alt:[],cond:'P(B)>0，分母依全機率展開',note:'畫樹狀圖最不易漏支路'},
-    {id:'f_u14_inv',ch:'U14',title:'二階方陣的反矩陣公式',expr:'A⁻¹=(1/(ad-bc))[d,-b;-c,a]',alt:['A⁻¹=[d,-b;-c,a]/(ad-bc)'],cond:'A=[a,b;c,d] 且 det(A)=ad-bc≠0',note:'主對角線互換、副對角線變號'}
+    {id:'f_u01_amgm',ch:'U01',title:'算幾不等式',expr:'(a+b)/2≥√(ab)',alt:['a+b≥2√(ab)'],cond:'a>0, b>0',note:'等號成立於 a=b',tex:"\\frac{a+b}{2} \\ge \\sqrt{ab}"},
+    {id:'f_u02_dist',ch:'U02',title:'點到直線的距離公式',expr:'d=|ax₀+by₀+c|/√(a²+b²)',alt:['d=|ax0+by0+c|/√(a²+b²)'],cond:'直線化為 ax+by+c=0，點 P(x₀,y₀)',note:'常數項 c 記得先移到等號同一側',tex:"d = \\frac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}"},
+    {id:'f_u03_sym',ch:'U03',title:'三次函數對稱中心的 x 坐標',expr:'x=-b/(3a)',alt:['h=-b/(3a)'],cond:'f(x)=ax³+bx²+cx+d (a≠0)',note:'一次配成 a(x-h)³+p(x-h)+k 形式',tex:"x = -\\frac{b}{3a}"},
+    {id:'f_u04_geo',ch:'U04',title:'等比級數求和公式',expr:'Sₙ=a₁(1-rⁿ)/(1-r)',alt:['Sₙ=a₁(rⁿ-1)/(r-1)','Sn=a1(1-rⁿ)/(1-r)'],cond:'公比 r≠1，項數 n',note:'r=1 時要另算 Sₙ=na₁',tex:"S_n = \\frac{a_1(1-r^n)}{1-r}"},
+    {id:'f_u05_reg',ch:'U05',title:'迴歸直線（最適直線）斜率',expr:'m=r·(σ_y/σ_x)',alt:['m=r(σy/σx)','m=r·σy/σx','m=r(sy/sx)'],cond:'相關係數 r，標準差 σ_x、σ_y',note:'直線必通過資料平均點 (μ_x, μ_y)',tex:"m = r \\cdot \\frac{\\sigma_y}{\\sigma_x}"},
+    {id:'f_u06_cond',ch:'U06',title:'條件機率定義',expr:'P(A|B)=P(A∩B)/P(B)',alt:[],cond:'P(B)>0',note:'分母一定是「已知發生」的事件',tex:"P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}"},
+    {id:'f_u07_cos',ch:'U07',title:'餘弦定理',expr:'c²=a²+b²-2abcosC',alt:['c²=a²+b²-2ab·cosθ','cosC=(a²+b²-c²)/(2ab)'],cond:'三角形三邊 a, b, c 與夾角 C',note:'注意減號後面有 2 倍乘積',tex:"c^2 = a^2+b^2-2ab\\cos C"},
+    {id:'f_u07_sin',ch:'U07',title:'正弦定理',expr:'a/sinA=b/sinB=c/sinC=2R',alt:['a/sinA=2R'],cond:'R 為三角形外接圓半徑',note:'看到外接圓半徑立刻想到 2R',tex:"\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R"},
+    {id:'f_u08_dbl',ch:'U08',title:'餘弦二倍角公式',expr:'cos2θ=2cos²θ-1',alt:['cos2θ=1-2sin²θ','cos2θ=cos²θ-sin²θ'],cond:'任意角 θ',note:'降次積分／解方程式超好用',tex:"\\cos 2\\theta = 2\\cos^2\\theta - 1"},
+    {id:'f_u09_log',ch:'U09',title:'對數換底公式',expr:'log_a(b)=log(b)/log(a)',alt:['log_a(b)=logb/loga'],cond:'a>0, a≠1, b>0',note:'底數放分母、真數放分子',tex:"\\log_a b = \\frac{\\log b}{\\log a}"},
+    {id:'f_u10_dot',ch:'U10',title:'平面向量內積與夾角',expr:'a·b=|a||b|cosθ',alt:['cosθ=(a·b)/(|a||b|)'],cond:'非零向量 a, b 與夾角 θ',note:'兩向量垂直 ⇔ a·b=0',tex:"\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta"},
+    {id:'f_u10_cauchy',ch:'U10',title:'二維柯西不等式',expr:'(a₁²+a₂²)(b₁²+b₂²)≥(a₁b₁+a₂b₂)²',alt:['(a²+b²)(c²+d²)≥(ac+bd)²'],cond:'實數 a₁,a₂,b₁,b₂',note:'等號成立於分量成比例',tex:"(a_1^2+a_2^2)(b_1^2+b_2^2) \\ge (a_1b_1+a_2b_2)^2"},
+    {id:'f_u11_cross',ch:'U11',title:'空間向量外積長度（面積）',expr:'|u×v|=|u||v|sinθ',alt:['|a×b|=|a||b|sinθ'],cond:'空間向量 u, v 夾角 θ',note:'外積結果同時垂直於 u 與 v',tex:"|\\vec{u} \\times \\vec{v}| = |\\vec{u}||\\vec{v}|\\sin\\theta"},
+    {id:'f_u12_pdist',ch:'U12',title:'點到平面的距離公式',expr:'d=|ax₀+by₀+cz₀+d|/√(a²+b²+c²)',alt:['d=|ax0+by0+cz0+d|/√(a²+b²+c²)'],cond:'平面 E: ax+by+cz+d=0',note:'兩平行平面距離須先統一 x,y,z 係數',tex:"d = \\frac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}"},
+    {id:'f_u13_bayes',ch:'U13',title:'貝氏定理（基本型）',expr:'P(A₁|B)=P(A₁)P(B|A₁)/P(B)',alt:[],cond:'P(B)>0，分母依全機率展開',note:'畫樹狀圖最不易漏支路',tex:"P(A_1 \\mid B) = \\frac{P(A_1)P(B \\mid A_1)}{P(B)}"},
+    {id:'f_u14_inv',ch:'U14',title:'二階方陣的反矩陣公式',expr:'A⁻¹=(1/(ad-bc))[d,-b;-c,a]',alt:['A⁻¹=[d,-b;-c,a]/(ad-bc)'],cond:'A=[a,b;c,d] 且 det(A)=ad-bc≠0',note:'主對角線互換、副對角線變號',tex:"A^{-1} = \\frac{1}{ad-bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}"}
   ];
 
   var DEFAULT_PREFS = {mode:'system',lastDark:'dark',color:'#2f5ec4',font:'default',size:16,onlineFont:true,ui:'crafted-v4'};
   var prefs = Object.assign({}, DEFAULT_PREFS);
-  var formulas = [], wrongs = [], aiBank = [], log = {};
-  var aiCfg = {provider:'gemini',model:'gemini-2.5-flash',base:'https://api.openai.com/v1/chat/completions',key:''};
+  var formulas = [], wrongs = [], aiBank = [], log = {}, conceptCards = {};
 
   function $(id){ return document.getElementById(id); }
   function uid(p){ return (p||'x') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
   function esc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
   function dstr(ts){ var d=new Date(ts); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  var WRONG_STEPS = [0,1,3,7,14,30];
+  function dayStart(ts){ var d=new Date(ts==null?Date.now():ts); return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(); }
+  function dayOffset(ts,days){ var d=new Date(dayStart(ts)); d.setDate(d.getDate()+days); return d.getTime(); }
+  function oldErrorTag(t){ return ({'觀念不清':'觀念盲點','破題卡住':'觀念盲點','公式忘記':'公式／規則混淆','計算粗心':'計算／筆誤','看錯題意':'審題漏條件','多選漏選／誤選':'審題漏條件'})[t]||t; }
+  function normalizeWrong(w){
+    w=Object.assign({},w||{}); var legacy=(Array.isArray(w.errTags)?w.errTags:[]).map(oldErrorTag).filter(function(t){return ERR_TAGS.indexOf(t)>=0;});
+    w.primaryErrorTag=oldErrorTag(w.primaryErrorTag||legacy[0]||'');
+    w.secondaryErrorTags=(Array.isArray(w.secondaryErrorTags)?w.secondaryErrorTags:legacy.filter(function(t){return t!==w.primaryErrorTag;})).map(oldErrorTag).filter(function(t){return ERR_TAGS.indexOf(t)>=0&&t!==w.primaryErrorTag;});
+    w.errTags=[w.primaryErrorTag].concat(w.secondaryErrorTags).filter(Boolean);
+    w.blockerNote=w.blockerNote||''; w.keyApproach=w.keyApproach||w.keyIdea||''; w.variantNote=w.variantNote||''; w.conceptTag=(w.conceptTag||'').trim();
+    w.createdAt=Number(w.createdAt)||Number(w.lastReviewedAt)||Date.now();
+    w.masteryLevel=['red','yellow','green'].indexOf(w.masteryLevel)>=0?w.masteryLevel:(w.primaryErrorTag==='觀念盲點'||(w.ng||0)>=2?'red':'yellow');
+    w.reviewStage=Math.max(0,Math.min(5,Number(w.reviewStage)||0)); w.consecutiveCorrect=Math.max(0,Number(w.consecutiveCorrect)||0);
+    w.nextReviewAt=Number(w.nextReviewAt)||Number(w.due)||dayStart(w.createdAt); w.lastReviewedAt=Number(w.lastReviewedAt)||Number(w.last)||0;
+    w.wrongCount=Math.max(Number(w.wrongCount)||0,Number(w.ng)||0); w.reviewHistory=Array.isArray(w.reviewHistory)?w.reviewHistory:[];
+    w.isArchived=!!w.isArchived||w.masteryLevel==='green'; if(w.isArchived) w.masteryLevel='green';
+    return w;
+  }
+  function transitionWrong(src,result,now){
+    var w=normalizeWrong(src), stage=w.reviewStage;
+    w.lastReviewedAt=now; w.reviewHistory=w.reviewHistory.concat([{at:now,result:result,primaryErrorTag:w.primaryErrorTag||'',secondaryErrorTags:(w.secondaryErrorTags||[]).slice(),conceptTag:w.conceptTag||''}]);
+    if(result==='fail'){
+      w.consecutiveCorrect=0; w.wrongCount++; w.ng=(w.ng||0)+1; w.run=0; w.masteryLevel='red'; w.isArchived=false; w.reviewStage=0; w.nextReviewAt=dayOffset(now,1); w.due=w.nextReviewAt; w.redoToday=true;
+    }else if(result==='fuzzy'){
+      w.consecutiveCorrect=0; w.masteryLevel=w.masteryLevel==='red'?'red':'yellow'; w.isArchived=false; w.reviewStage=Math.max(0,stage-1); w.nextReviewAt=dayOffset(now,1); w.due=w.nextReviewAt; w.redoToday=false;
+    }else{
+      w.consecutiveCorrect++; w.ok=(w.ok||0)+1; w.run=w.consecutiveCorrect; w.reviewStage=Math.min(5,stage+1); w.redoToday=false;
+      if(w.masteryLevel==='red') w.masteryLevel='yellow';
+      var graduated=(w.masteryLevel==='yellow'&&((w.consecutiveCorrect>=2&&w.reviewStage>=3)||w.consecutiveCorrect>=3));
+      if(graduated){w.masteryLevel='green';w.isArchived=true;}
+      w.nextReviewAt=dayOffset(now,WRONG_STEPS[w.reviewStage]); w.due=w.nextReviewAt;
+    }
+    return w;
+  }
+  function summarizeWrong(items,range,now){
+    var cutoff=range==='all'?0:dayOffset(now,-Number(range)+1), tags={}, concepts={};
+    items.forEach(function(raw){var w=normalizeWrong(raw), inRange=Number(w.createdAt)>=cutoff;
+      if(inRange){[w.primaryErrorTag].concat(w.secondaryErrorTags||[]).filter(Boolean).forEach(function(t){tags[t]=(tags[t]||0)+1;});}
+      if(inRange&&w.conceptTag) concepts[w.conceptTag]=(concepts[w.conceptTag]||0)+1;
+      w.reviewHistory.forEach(function(e){if(Number(e.at)>=cutoff&&e.result!=='good'){[e.primaryErrorTag].concat(e.secondaryErrorTags||[]).filter(Boolean).forEach(function(t){tags[t]=(tags[t]||0)+1;});}});
+    });
+    return {tags:tags,concepts:concepts};
+  }
   function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ toast('儲存空間已滿，請先匯出備份或減少附圖。'); return false; } }
   function toast(msg,ms){ var t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(function(){ t.hidden=true; }, ms||2400); }
@@ -1696,6 +1948,36 @@ input:focus,select:focus,textarea:focus{
       subEn:subEn, subMa:subMa
     };
   }
+  function escHtml(s){return esc(s);}
+
+  var FONTS={
+    default:{name:'預設黑體',desc:'乾淨無襯線，工具感',body:'"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif',head:'"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif'},
+    sans:{name:'清晰黑體',desc:'現代俐落，手機好讀',body:'"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif',head:'"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif'},
+    serif:{name:'典雅明體',desc:'書卷感，適合閱讀',body:'"Noto Serif TC","Songti TC","PMingLiU","Mincho",Georgia,serif',head:'"Noto Serif TC","Songti TC","PMingLiU","Mincho",Georgia,serif'},
+    kai:{name:'書寫楷體',desc:'霞鶩文楷／系統楷體，筆畫分明',body:'"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi","Noto Serif TC",Georgia,serif',head:'"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi","Noto Serif TC",Georgia,serif'},
+    round:{name:'柔和圓體',desc:'粉圓體／系統圓體，視覺溫和',body:'"Huninn","Hiragino Maru Gothic ProN","Microsoft JhengHei UI","PingFang TC","Arial Rounded MT Bold","Trebuchet MS","Noto Sans TC",sans-serif',head:'"Huninn","Hiragino Maru Gothic ProN","Microsoft JhengHei UI","PingFang TC","Arial Rounded MT Bold","Trebuchet MS","Noto Sans TC",sans-serif'},
+    mono:{name:'等寬字體',desc:'字母對齊，拼字友善',body:'ui-monospace,"SFMono-Regular",Menlo,Consolas,"Noto Sans TC","Microsoft JhengHei",monospace',head:'ui-monospace,"SFMono-Regular",Menlo,Consolas,"Noto Sans TC","Microsoft JhengHei",monospace'}
+  };
+  var fontLoaded=false;
+  function maybeLoadOnlineFont(){
+    if(fontLoaded||!prefs.onlineFont)return;
+    if(typeof navigator!=='undefined'&&navigator.onLine===false)return;
+    fontLoaded=true;
+    var link=document.createElement('link');
+    link.rel='stylesheet';
+    link.href='https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;700&family=Huninn&family=LXGW+WenKai+TC:wght@400;700&display=swap';
+    document.head.appendChild(link);
+  }
+  function buildFontButtons(){
+    var el=$('m-fonts'); if(!el)return;
+    el.innerHTML=Object.keys(FONTS).map(function(k){
+      var f=FONTS[k];
+      return '<button class="fbtn" type="button" data-font="'+k+'" aria-pressed="false">'
+        +'<b style="font-family:'+escHtml(f.head)+'">'+escHtml(f.name)+' Aa</b>'
+        +'<span style="font-family:'+escHtml(f.body)+'">'+escHtml(f.desc)+'</span></button>';
+    }).join('');
+  }
+
   function applyPrefs(){
     var res = resolveTheme(prefs.mode), st = document.documentElement.style, base = normHex(prefs.color);
     document.documentElement.setAttribute('data-theme', res);
@@ -1707,12 +1989,18 @@ input:focus,select:focus,textarea:focus{
     st.setProperty('--surf',t.surf); st.setProperty('--sub-en',t.subEn); st.setProperty('--sub-ma',t.subMa);
     st.setProperty('--ringtrack',t.ringTrack); st.setProperty('--ringbar',t.ringBar);
     prefs.size = clamp(+prefs.size||16,13,22); st.setProperty('--fs',prefs.size+'px'); st.fontSize=prefs.size+'px';
+    if(!prefs.font || !FONTS[prefs.font]) prefs.font='default';
+    var fnt = FONTS[prefs.font];
+    st.setProperty('--font-body', fnt.body); st.setProperty('--font-head', fnt.head);
+    maybeLoadOnlineFont();
     $('meta-theme').setAttribute('content',t.bg);
     $('btn-theme').innerHTML = res==='light'?'<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>':'<svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
     $('m-color-hex').textContent = base.toUpperCase(); $('m-color-pick').value = base;
     $('m-size').value = prefs.size; $('m-size-val').textContent = prefs.size+' px';
     document.querySelectorAll('#m-modes .mbtn').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.mode===prefs.mode)); });
     document.querySelectorAll('#m-colors .swatch').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.color.toLowerCase()===base)); });
+    document.querySelectorAll('#m-fonts .fbtn').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.font===prefs.font)); });
+    if($('m-online-font')) $('m-online-font').checked = !!prefs.onlineFont;
     if(typeof renderGraph==='function' && curTab==='graph') renderGraph();
   }
   function savePrefs(){
@@ -1766,15 +2054,23 @@ input:focus,select:focus,textarea:focus{
     if(!Array.isArray(formulas) || !formulas.length){
       formulas = SEED_FORMULAS.map(function(f){ return Object.assign({},f,{reps:0,iv:0,ef:2.5,lapses:0,due:0,ok:0,ng:0,run:0}); });
       saveFormulas();
-    }
+    }else{ backfillFormulaTex(); }
     try{ wrongs = JSON.parse(lsGet(K_WRONGS)||'[]'); }catch(e){ wrongs=[]; }
+    if(!Array.isArray(wrongs)) wrongs=[];
+    wrongs = wrongs.map(normalizeWrong);
+    var conceptCounts = {};
+    wrongs.forEach(function(w){ if(w.conceptTag) conceptCounts[w.conceptTag]=(conceptCounts[w.conceptTag]||0)+1; });
+    wrongs.forEach(function(w){ if(!w.isArchived&&w.masteryLevel==='yellow'&&w.conceptTag&&conceptCounts[w.conceptTag]>=2) w.masteryLevel='red'; });
+    try{ conceptCards = JSON.parse(lsGet(K_CONCEPTS)||'{}'); }catch(e){ conceptCards={}; }
+    if(!conceptCards||Array.isArray(conceptCards)||typeof conceptCards!=='object') conceptCards={};
+    saveWrongs();
     try{ aiBank = JSON.parse(lsGet(K_AIBANK)||'[]'); }catch(e){ aiBank=[]; }
     try{ log = JSON.parse(lsGet(K_LOG)||'{}'); }catch(e){ log={}; }
-    try{ aiCfg = Object.assign({},aiCfg,JSON.parse(lsGet(K_AICFG)||'{}')); }catch(e){}
   }
   function saveFormulas(){ lsSet(K_FORMULAS, JSON.stringify(formulas)); }
   function saveWrongs(){ lsSet(K_WRONGS, JSON.stringify(wrongs)); }
   function saveAiBank(){ lsSet(K_AIBANK, JSON.stringify(aiBank)); }
+  function saveConceptCards(){ lsSet(K_CONCEPTS, JSON.stringify(conceptCards)); }
 
   // Navigation
   var curTab = 'home';
@@ -1784,7 +2080,7 @@ input:focus,select:focus,textarea:focus{
     ['home','formulas','wrong','graph','ai'].forEach(function(k){ $('v-'+k).hidden = (k!==t); });
     if(t==='home') renderHome();
     if(t==='formulas'){ refreshFormulaQueue(); renderFormulaBank(); }
-    if(t==='wrong'){ refreshWrongDrill(); renderWrongList(); }
+    if(t==='wrong'){ refreshWrongDrill(); renderWrongList(); renderWrongDashboard(); }
     if(t==='graph'){ initGraphOnce(); resizeGraphCanvas(); renderGraph(); }
     if(t==='ai') renderSavedAi();
   }
@@ -1794,8 +2090,8 @@ input:focus,select:focus,textarea:focus{
   function renderHome(){
     var now = Date.now(), todayK = dstr(now), todayCnt = log[todayK]||0, goal = 15;
     var dueF = formulas.filter(function(f){ return (f.due||0)<=now; }).length;
-    var dueW = wrongs.filter(function(w){ return (w.due||0)<=now; }).length;
-    var stub = wrongs.filter(function(w){ return (w.lapses||0)>=3; }).length;
+    var dueW = wrongs.filter(function(w){ return !w.isArchived&&((w.nextReviewAt||w.due||0)<=now||w.redoToday); }).length;
+    var stub = wrongs.filter(function(w){ return !w.isArchived&&(w.wrongCount||w.lapses||0)>=3; }).length;
     var pct = Math.min(100, Math.round(todayCnt/goal*100));
     $('ring').style.setProperty('--p', pct);
     $('ring-txt').textContent = pct+'%';
@@ -1865,6 +2161,7 @@ input:focus,select:focus,textarea:focus{
     $('ft-badge').textContent = item.ch+' '+(UNIT_MAP[item.ch]||'');
     $('ft-title').textContent = item.title;
     $('ft-cond').textContent = item.cond ? ('條件：'+item.cond) : '寫出完整公式';
+    lastFtFeedback = null;
     $('ft-in').value = ''; $('ft-hint-box').hidden = true; $('ft-fb').hidden = true;
     $('ft-rate').hidden = true; $('ft-next-wrap').hidden = true;
     $('ft-check').disabled = false;
@@ -1878,13 +2175,8 @@ input:focus,select:focus,textarea:focus{
   };
   function revealTypeFb(it, ok, user){
     ftChecked = true;
-    var fb = $('ft-fb'); fb.hidden = false;
-    fb.className = 'fb ' + (ok?'ok':'bad');
-    var msg = ok ? '正確' : '尚未一致（你的輸入：'+(user||'空白')+'）';
-    msg += '\n標準公式：' + it.expr;
-    if(it.alt && it.alt.length) msg += '\n其他寫法：' + it.alt.join(' 、 ');
-    if(it.note) msg += '\n提醒：' + it.note;
-    fb.textContent = msg;
+    lastFtFeedback = { it: it, ok: ok, user: user };
+    renderTypeFbContent(it, ok, user);
     $('ft-check').disabled = true;
     $('ft-rate').hidden = false; $('ft-next-wrap').hidden = false;
   }
@@ -1912,6 +2204,133 @@ input:focus,select:focus,textarea:focus{
   function nextFormula(){ fmIdx = (fmIdx+1) < fmQueue.length ? fmIdx+1 : 0; if($('f-pool').value==='due') refreshFormulaQueue(); else { renderTypeCard(); renderFlipCard(); } }
 
   // Flip Card + Swipe
+
+  // ================= v6: KaTeX (0.19.1) + Formula LaTeX Helpers =================
+  var KATEX_CSS_URL = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css';
+  var KATEX_JS_URL  = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js';
+  var katexLoadStarted = false, katexState = 'idle', lastFtFeedback = null;
+
+  function buildSeedTexMap(){
+    var m = {};
+    SEED_FORMULAS.forEach(function(f){ if(f && f.id && f.tex) m[f.id] = f.tex; });
+    return m;
+  }
+  function backfillFormulaTex(){
+    if(!Array.isArray(formulas)) return;
+    var map = buildSeedTexMap(), changed = false;
+    formulas.forEach(function(f){
+      if(f && !f.tex && map[f.id]){ f.tex = map[f.id]; changed = true; }
+    });
+    if(changed) saveFormulas();
+  }
+  function isKatexReady(){
+    return !!(typeof window !== 'undefined' && window.katex && typeof window.katex.render === 'function');
+  }
+  function updateKatexStatusUI(){
+    var el = $('katex-status'); if(!el) return;
+    if(isKatexReady()) el.textContent = 'KaTeX 已啟用';
+    else if(katexState === 'loading') el.textContent = 'KaTeX 載入中…';
+    else if(typeof navigator !== 'undefined' && navigator.onLine === false) el.textContent = '離線：純文字退回';
+    else el.textContent = '純文字退回';
+  }
+  function renderMathEl(el, tex, fallbackExpr, displayMode){
+    if(!el) return false;
+    if(isKatexReady() && tex){
+      try{
+        window.katex.render(String(tex), el, { throwOnError: false, displayMode: !!displayMode });
+        el.classList.add('katex-rendered');
+        return true;
+      }catch(e){}
+    }
+    el.classList.remove('katex-rendered');
+    el.textContent = fallbackExpr || '';
+    return false;
+  }
+  function renderTexPreview(){
+    var inp = $('fm-tex'), prev = $('fm-tex-prev');
+    if(!inp || !prev) return;
+    var v = inp.value.trim();
+    if(!v){ prev.hidden = true; prev.innerHTML = ''; return; }
+    prev.hidden = false;
+    if(isKatexReady()) renderMathEl(prev, v, v, true);
+    else prev.textContent = '（KaTeX 未載入，預覽將於連網後啟用） ' + v;
+  }
+  function renderTypeFbContent(it, ok, user){
+    var fb = $('ft-fb'); if(!fb) return;
+    fb.hidden = false;
+    fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = '';
+    var l1 = document.createElement('div');
+    l1.className = 'ft-fb-line';
+    l1.textContent = ok ? '正確' : '尚未一致（你的輸入：' + (user || '空白') + '）';
+    fb.appendChild(l1);
+    var l2 = document.createElement('div');
+    l2.className = 'ft-fb-line';
+    var lbl = document.createElement('span');
+    lbl.textContent = '標準公式：';
+    l2.appendChild(lbl);
+    if(isKatexReady() && it.tex){
+      var texBox = document.createElement('div');
+      texBox.className = 'ft-fb-tex';
+      renderMathEl(texBox, it.tex, it.expr, true);
+      l2.appendChild(texBox);
+    }else{
+      var raw = document.createElement('span');
+      raw.className = 'math-txt';
+      raw.textContent = it.expr;
+      l2.appendChild(raw);
+    }
+    fb.appendChild(l2);
+    if(it.alt && it.alt.length){
+      var l3 = document.createElement('div');
+      l3.className = 'ft-fb-line';
+      l3.textContent = '其他寫法：' + it.alt.join(' 、 ');
+      fb.appendChild(l3);
+    }
+    if(it.note){
+      var l4 = document.createElement('div');
+      l4.className = 'ft-fb-line';
+      l4.textContent = '提醒：' + it.note;
+      fb.appendChild(l4);
+    }
+  }
+  function rerenderMathViews(){
+    updateKatexStatusUI();
+    var it = fmQueue[fmIdx];
+    if(it && $('fc-expr')){
+      renderMathEl($('fc-expr'), it.tex, it.expr, true);
+    }
+    if(ftChecked && lastFtFeedback){
+      renderTypeFbContent(lastFtFeedback.it, lastFtFeedback.ok, lastFtFeedback.user);
+    }
+    renderFormulaBank();
+    renderTexPreview();
+  }
+  function loadKatex(){
+    if(isKatexReady()){ katexState = 'ready'; updateKatexStatusUI(); return; }
+    if(katexLoadStarted) return;
+    if(typeof navigator !== 'undefined' && navigator.onLine === false){ katexState = 'offline'; updateKatexStatusUI(); return; }
+    katexLoadStarted = true; katexState = 'loading'; updateKatexStatusUI();
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = KATEX_CSS_URL;
+    link.crossOrigin = 'anonymous';
+    document.head.appendChild(link);
+    var sc = document.createElement('script');
+    sc.src = KATEX_JS_URL;
+    sc.async = true;
+    sc.crossOrigin = 'anonymous';
+    sc.onload = function(){
+      katexState = isKatexReady() ? 'ready' : 'error';
+      rerenderMathViews();
+    };
+    sc.onerror = function(){
+      katexState = 'error';
+      updateKatexStatusUI();
+    };
+    document.head.appendChild(sc);
+  }
+
   function renderFlipCard(){
     var it = fmQueue[fmIdx];
     $('fc-wrap').hidden = !it; $('fc-empty').hidden = !!it;
@@ -1921,7 +2340,7 @@ input:focus,select:focus,textarea:focus{
     $('fc-unit').textContent = it.ch+' '+(UNIT_MAP[it.ch]||'');
     $('fc-front').textContent = it.title;
     $('fc-sub').textContent = it.cond || '點擊卡片查看公式';
-    $('fc-expr').textContent = it.expr; $('fc-expr').hidden = true;
+    renderMathEl($('fc-expr'), it.tex, it.expr, true); $('fc-expr').hidden = true;
     $('fc-note').textContent = it.note || ''; $('fc-note').hidden = true;
     $('fc-card').classList.remove('back','swr','swl');
     $('fc-rate').hidden = true;
@@ -1974,15 +2393,22 @@ input:focus,select:focus,textarea:focus{
     });
     $('fm-count').textContent = list.length;
     $('fm-list').innerHTML = list.length ? list.map(function(f){
-      return '<li><div class="wd"><b>'+esc(f.title)+'</b> <span class="tag acc">'+f.ch+'</span><div class="math-txt" style="margin-top:2px;font-size:.95rem">'+esc(f.expr)+'</div><div class="hint" style="margin:2px 0 0">正確 '+(f.ok||0)+' / 錯誤 '+(f.ng||0)+' · '+(f.due>Date.now()?'下次 '+fmtIv((f.due-Date.now())/DAY):'待複習')+'</div></div>'+
+      return '<li><div class="wd"><b>'+esc(f.title)+'</b> <span class="tag acc">'+f.ch+'</span><div class="math-txt fm-expr-view" data-ftex-id="'+esc(f.id)+'" style="margin-top:2px;font-size:.95rem">'+esc(f.expr)+'</div><div class="hint" style="margin:2px 0 0">正確 '+(f.ok||0)+' / 錯誤 '+(f.ng||0)+' · '+(f.due>Date.now()?'下次 '+fmtIv((f.due-Date.now())/DAY):'待複習')+'</div></div>'+
         '<button class="mini" data-fedit="'+f.id+'" title="編輯"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>'+
         '<button class="mini" data-fdel="'+f.id+'" title="刪除"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg></button></li>';
     }).join('') : '<li class="empty">找不到符合的公式。</li>';
+    if(isKatexReady()){
+      $('fm-list').querySelectorAll('.fm-expr-view[data-ftex-id]').forEach(function(el){
+        var fid = el.getAttribute('data-ftex-id');
+        var fObj = formulas.find(function(x){ return x.id === fid; });
+        if(fObj && fObj.tex) renderMathEl(el, fObj.tex, fObj.expr, false);
+      });
+    }
     $('fm-list').querySelectorAll('[data-fedit]').forEach(function(b){
       b.onclick = function(){
         var f = formulas.find(function(x){return x.id===b.dataset.fedit;}); if(!f) return;
         fmEditId=f.id; $('fm-form-title').textContent='編輯公式卡';
-        $('fm-title').value=f.title; $('fm-ch').value=f.ch; $('fm-expr').value=f.expr;
+        $('fm-title').value=f.title; $('fm-ch').value=f.ch; $('fm-expr').value=f.expr; $('fm-tex').value=f.tex||''; renderTexPreview();
         $('fm-alt').value=(f.alt||[]).join(' || '); $('fm-cond').value=f.cond||''; $('fm-note').value=f.note||'';
         $('fm-cancel').hidden=false; $('fm-title').focus(); window.scrollTo({top:0,behavior:'smooth'});
       };
@@ -1999,31 +2425,31 @@ input:focus,select:focus,textarea:focus{
     var title=$('fm-title').value.trim(), expr=$('fm-expr').value.trim();
     if(!title||!expr){ toast('請填寫公式名稱與標準公式'); return; }
     var alt=$('fm-alt').value.split('||').map(function(s){return s.trim();}).filter(Boolean);
-    var data={ch:$('fm-ch').value,title:title,expr:expr,alt:alt,cond:$('fm-cond').value.trim(),note:$('fm-note').value.trim()};
+    var data={ch:$('fm-ch').value,title:title,expr:expr,tex:$('fm-tex').value.trim(),alt:alt,cond:$('fm-cond').value.trim(),note:$('fm-note').value.trim()};
     if(fmEditId){ var f=formulas.find(function(x){return x.id===fmEditId;}); if(f) Object.assign(f,data); toast('已更新公式'); }
     else{ formulas.unshift(Object.assign({id:uid('f'),reps:0,iv:0,ef:2.5,lapses:0,due:0,ok:0,ng:0,run:0},data)); toast('已新增公式'); }
     saveFormulas(); resetFmForm(); renderFormulaBank();
   };
   function resetFmForm(){
     fmEditId=null; $('fm-form-title').textContent='新增公式卡'; $('fm-cancel').hidden=true;
-    ['fm-title','fm-expr','fm-alt','fm-cond','fm-note'].forEach(function(id){ $(id).value=''; });
+    ['fm-title','fm-expr','fm-tex','fm-alt','fm-cond','fm-note'].forEach(function(id){ $(id).value=''; });
+    renderTexPreview();
   }
   $('fm-cancel').onclick = resetFmForm;
 
   // ================= WRONG QUESTIONS =================
-  var wrMode='drill', wrQueue=[], wrIdx=0, wrPicked=[], wrEditId=null, wrImgData='', wrTimer=0, wrSec=0, wrSelectedTags=[];
-  function renderErrChips(boxId, selected, onChange){
-    $(boxId).innerHTML = ERR_TAGS.map(function(t){
-      return '<button type="button" class="chip" data-et="'+esc(t)+'" aria-pressed="'+(selected.indexOf(t)>=0)+'">'+esc(t)+'</button>';
-    }).join('');
-    $(boxId).querySelectorAll('.chip').forEach(function(c){
-      c.onclick = function(){
-        var t=c.dataset.et, i=selected.indexOf(t);
-        if(i>=0) selected.splice(i,1); else selected.push(t);
-        c.setAttribute('aria-pressed', String(selected.indexOf(t)>=0));
-        if(onChange) onChange(selected);
-      };
-    });
+  var wrMode='drill', wrQueue=[], wrIdx=0, wrPicked=[], wrEditId=null, wrImgData='', wrTimer=0, wrSec=0, wrPrimaryTag='', wrSecondaryTags=[], conceptEditing='';
+  function renderPrimaryChips(boxId, value, onChange){
+    $(boxId).innerHTML=ERR_TAGS.map(function(t){return '<button type="button" class="chip" data-et="'+esc(t)+'" aria-pressed="'+(value===t)+'">'+esc(t)+'</button>';}).join('');
+    $(boxId).querySelectorAll('.chip').forEach(function(c){c.onclick=function(){onChange(c.dataset.et===value?'':c.dataset.et);};});
+  }
+  function renderSecondaryChips(boxId, values, onChange){
+    $(boxId).innerHTML=ERR_TAGS.map(function(t){return '<button type="button" class="chip" data-et="'+esc(t)+'" aria-pressed="'+(values.indexOf(t)>=0)+'">'+esc(t)+'</button>';}).join('');
+    $(boxId).querySelectorAll('.chip').forEach(function(c){c.onclick=function(){var a=values.slice(),i=a.indexOf(c.dataset.et);if(i>=0)a.splice(i,1);else a.push(c.dataset.et);onChange(a);};});
+  }
+  function renderWErrorChips(){
+    renderPrimaryChips('w-primary-chips',wrPrimaryTag,function(v){wrPrimaryTag=v;wrSecondaryTags=wrSecondaryTags.filter(function(t){return t!==v;});renderWErrorChips();});
+    renderSecondaryChips('w-secondary-chips',wrSecondaryTags,function(v){wrSecondaryTags=v;renderWErrorChips();});
   }
   document.querySelectorAll('#wr-mode-seg button').forEach(function(b){
     b.onclick = function(){
@@ -2103,73 +2529,63 @@ input:focus,select:focus,textarea:focus{
     var data = {
       ch:$('w-ch').value, type:type, src:$('w-src').value, prompt:prompt,
       img:wrImgData, extUrl:safeExtUrl(rawExt), opts:opts, ans:ans, keyIdea:$('w-key').value.trim(),
-      sol:$('w-sol').value.trim(), pitfall:$('w-pitfall').value.trim(), errTags:wrSelectedTags.slice()
+      sol:$('w-sol').value.trim(), pitfall:$('w-pitfall').value.trim(), primaryErrorTag:wrPrimaryTag, secondaryErrorTags:wrSecondaryTags.slice(),
+      errTags:[wrPrimaryTag].concat(wrSecondaryTags), blockerNote:$('w-blocker').value.trim(), keyApproach:$('w-key').value.trim(), variantNote:$('w-variant').value.trim(), conceptTag:$('w-concept').value.trim()
     };
-    if(wrEditId){ var w=wrongs.find(function(x){return x.id===wrEditId;}); if(w) Object.assign(w,data); toast('已更新錯題'); }
-    else{ wrongs.unshift(Object.assign({id:uid('w'),reps:0,iv:0,ef:2.5,lapses:0,due:0,ok:0,ng:0,run:0},data)); toast('已加入錯題本'); }
+    if(wrEditId){ var w=wrongs.find(function(x){return x.id===wrEditId;}); if(w){Object.assign(w,data);if(data.primaryErrorTag==='觀念盲點'||(data.conceptTag&&wrongs.filter(function(x){return x.id!==w.id&&x.conceptTag===data.conceptTag&&!x.isArchived;}).length>=1)){w.masteryLevel='red';w.isArchived=false;}} toast('已更新錯題'); }
+    else{ var red=data.primaryErrorTag==='觀念盲點'||(data.conceptTag&&wrongs.filter(function(x){return x.conceptTag===data.conceptTag&&!x.isArchived;}).length>=1); wrongs.unshift(Object.assign({id:uid('w'),reps:0,iv:0,ef:2.5,lapses:0,due:dayStart(Date.now()),ok:0,ng:0,run:0,createdAt:Date.now(),masteryLevel:red?'red':'yellow',reviewStage:0,consecutiveCorrect:0,nextReviewAt:dayStart(Date.now()),lastReviewedAt:0,wrongCount:0,isArchived:false,reviewHistory:[]},data)); toast(red?'已加入錯題本（🔴 紅燈）':'已加入錯題本（🟡 黃燈）'); }
     wrTempIdbId = '';
     saveWrongs(); resetWForm(); cleanupOrphanMedia().then(updateIdbUsageUI); renderWrongList();
   };
   function resetWForm(){
     if(wrTempIdbId){ idbDelete(wrTempIdbId); wrTempIdbId=''; }
-    wrEditId=null; wrImgData=''; wrSelectedTags=[];
+    wrEditId=null; wrImgData=''; wrPrimaryTag=''; wrSecondaryTags=[];
     $('w-form-title').textContent='新增錯題'; $('w-cancel').hidden=true;
-    ['w-prompt','w-ans','w-key','w-sol','w-pitfall','w-optA','w-optB','w-optC','w-optD','w-optE','w-img-in','w-ext-url'].forEach(function(id){ $(id).value=''; });
+    ['w-prompt','w-ans','w-key','w-sol','w-pitfall','w-blocker','w-variant','w-concept','w-optA','w-optB','w-optC','w-optD','w-optE','w-img-in','w-ext-url'].forEach(function(id){ $(id).value=''; });
     displayImgRef($('w-img-pv'), '', true); $('w-img-clear').hidden=true;
-    renderErrChips('w-err-chips', wrSelectedTags);
+    renderWErrorChips();
   }
   $('w-cancel').onclick = resetWForm;
 
   function renderWrongList(){
-    var q=($('wq').value||'').trim().toLowerCase(), ch=$('wf-ch').value, ef=$('wf-err').value;
-    var list = wrongs.filter(function(w){
-      if(ch!=='all' && w.ch!==ch) return false;
-      if(ef!=='all' && (w.errTags||[]).indexOf(ef)<0) return false;
-      if(!q) return true;
-      return (w.prompt+w.keyIdea+w.sol+w.src).toLowerCase().indexOf(q)>=0;
+    var q=($('wq').value||'').trim().toLowerCase(), ch=$('wf-ch').value, ef=$('wf-err').value, level=$('wf-level').value, due=$('wf-due').value, showArchived=$('wf-archived').checked, now=Date.now();
+    var list=wrongs.filter(function(w){
+      if(ch!=='all'&&w.ch!==ch)return false;
+      if(ef!=='all'&&(w.errTags||[]).indexOf(ef)<0&&w.primaryErrorTag!==ef)return false;
+      if(level!=='all'&&w.masteryLevel!==level)return false;
+      if(w.isArchived&&!showArchived&&level!=='green')return false;
+      if(due==='due'&&w.nextReviewAt>now&&!w.redoToday)return false;
+      if(due==='future'&&w.nextReviewAt<=now)return false;
+      return !q||(w.prompt+' '+w.keyApproach+' '+w.keyIdea+' '+w.sol+' '+w.src+' '+w.conceptTag+' '+w.blockerNote+' '+w.variantNote).toLowerCase().indexOf(q)>=0;
     });
-    $('w-count').textContent = list.length;
+    $('w-count').textContent=list.length;
     var typeLbl={single:'單選',multi:'多選',fill:'選填',nonselect:'非選'};
-    $('w-list').innerHTML = list.length ? list.map(function(w){
-      var tags = '<span class="tag acc">'+w.ch+'</span> <span class="tag">'+(typeLbl[w.type]||w.type)+'</span> <span class="tag">'+esc(w.src)+'</span>';
-      if(w.img) tags += ' <span class="tag ico-inline"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> 附圖</span>';
-      if(safeExtUrl(w.extUrl)) tags += ' <span class="tag ico-inline"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg> 講義</span>';
-      if((w.lapses||0)>=3) tags += ' <span class="tag bad">頑固</span>';
-      (w.errTags||[]).forEach(function(t){ tags += ' <span class="tag warn">'+esc(t)+'</span>'; });
-      return '<li><div class="wd"><div class="math-txt" style="font-weight:600">'+esc(w.prompt.slice(0,95))+(w.prompt.length>95?'…':'')+'</div><div class="tag-row">'+tags+'</div><div class="hint" style="margin:2px 0 0">正解：'+esc(w.ans||'自評')+' · 對 '+(w.ok||0)+' / 錯 '+(w.ng||0)+'</div></div>'+
-        '<button class="mini" data-wedit="'+w.id+'"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="mini" data-wdel="'+w.id+'"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg></button></li>';
-    }).join('') : '<li class="empty">目前沒有符合條件的錯題。</li>';
-    $('w-list').querySelectorAll('[data-wedit]').forEach(function(b){
-      b.onclick = function(){
-        var w=wrongs.find(function(x){return x.id===b.dataset.wedit;}); if(!w) return;
-        wrEditId=w.id; $('w-form-title').textContent='編輯錯題'; $('w-cancel').hidden=false;
-        $('w-ch').value=w.ch; $('w-type').value=w.type; $('w-type').onchange(); $('w-src').value=w.src;
-        $('w-prompt').value=w.prompt; $('w-ans').value=w.ans||''; $('w-key').value=w.keyIdea||'';
-        $('w-sol').value=w.sol||''; $('w-pitfall').value=w.pitfall||'';
-        ['A','B','C','D','E'].forEach(function(k,i){ $('w-opt'+k).value=(w.opts&&w.opts[i])||''; });
-        if(wrTempIdbId){ idbDelete(wrTempIdbId); wrTempIdbId=''; }
-        $('w-ext-url').value=w.extUrl||'';
-        wrImgData=w.img||''; displayImgRef($('w-img-pv'), wrImgData, true); $('w-img-clear').hidden=!wrImgData;
-        wrSelectedTags=(w.errTags||[]).slice(); renderErrChips('w-err-chips', wrSelectedTags);
-        window.scrollTo({top:0,behavior:'smooth'});
-      };
-    });
-    $('w-list').querySelectorAll('[data-wdel]').forEach(function(b){
-      b.onclick = function(){
-        if(b.dataset.arm==='1'){ wrongs=wrongs.filter(function(x){return x.id!==b.dataset.wdel;}); saveWrongs(); cleanupOrphanMedia().then(updateIdbUsageUI); renderWrongList(); toast('已刪除錯題'); }
-        else{ b.dataset.arm='1'; b.classList.add('arm'); b.textContent='確認'; setTimeout(function(){ b.dataset.arm=''; b.classList.remove('arm'); b.innerHTML='<svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>'; },2500); }
-      };
-    });
+    $('w-list').innerHTML=list.length?list.map(function(w){
+      var label=w.masteryLevel==='red'?'🔴 紅燈':w.masteryLevel==='green'?'🟢 已畢業':'🟡 黃燈';
+      var details='正解：'+(w.ans||'自評')+'\n主要錯因：'+(w.primaryErrorTag||'未標記')+'\n卡點：'+(w.blockerNote||'未填寫')+'\n切入點：'+(w.keyApproach||w.keyIdea||'未填寫')+'\n詳解：'+(w.sol||'未填寫')+'\n變形提醒：'+(w.variantNote||w.pitfall||'未填寫');
+      var tags='<span class="tag acc">'+w.ch+'</span> <span class="tag">'+(typeLbl[w.type]||w.type)+'</span> <span class="tag">'+esc(w.src)+'</span> <span class="tag">'+label+'</span>';
+      if(w.img)tags+=' <span class="tag">附圖</span>'; if(w.conceptTag)tags+=' <button class="tag" data-concept-filter="'+esc(w.conceptTag)+'">觀念：'+esc(w.conceptTag)+'</button>';
+      (w.errTags||[]).filter(Boolean).forEach(function(t){tags+=' <span class="tag warn">'+esc(t)+'</span>';});
+      return '<li><div class="wd"><div class="math-txt" style="font-weight:600">'+esc(w.prompt.slice(0,125))+(w.prompt.length>125?'…':'')+'</div><div class="tag-row">'+tags+'</div><div class="hint">'+(w.isArchived?'已畢業':w.redoToday?'可當日再練':w.nextReviewAt<=now?'今日待複習':'下次 '+dstr(w.nextReviewAt))+' · 階段 D+'+WRONG_STEPS[w.reviewStage]+' · 連續答對 '+w.consecutiveCorrect+' 次 · 錯 '+w.wrongCount+' 次</div><details style="margin-top:5px"><summary class="btn ghost sm" style="display:inline-block;cursor:pointer">展開答案／解析／切入點</summary><div class="fb info" style="white-space:pre-wrap">'+esc(details)+'</div></details><div class="btns" style="margin-top:5px"><button class="btn ghost sm" data-level="'+w.id+'" data-set-level="red">紅燈</button><button class="btn ghost sm" data-level="'+w.id+'" data-set-level="yellow">黃燈</button><button class="btn ghost sm" data-level="'+w.id+'" data-set-level="green">畢業</button><button class="btn ghost sm" data-wedit="'+w.id+'">編輯</button><button class="btn bad sm" data-wdel="'+w.id+'">刪除</button></div></div></li>';
+    }).join(''):'<li class="empty">目前沒有符合條件的錯題。</li>';
+    $('w-list').querySelectorAll('[data-concept-filter]').forEach(function(b){b.onclick=function(){$('wq').value=b.dataset.conceptFilter;renderWrongList();};});
+    $('w-list').querySelectorAll('[data-level]').forEach(function(b){b.onclick=function(){var w=wrongs.find(function(x){return x.id===b.dataset.level;});if(!w)return;w.masteryLevel=b.dataset.setLevel;w.isArchived=w.masteryLevel==='green';if(!w.isArchived)w.nextReviewAt=w.due=dayStart(Date.now());saveWrongs();renderWrongList();renderWrongDashboard();};});
+    $('w-list').querySelectorAll('[data-wedit]').forEach(function(b){b.onclick=function(){
+      var w=wrongs.find(function(x){return x.id===b.dataset.wedit;});if(!w)return;w=normalizeWrong(w);wrEditId=w.id;$('w-form-title').textContent='編輯錯題';$('w-cancel').hidden=false;
+      $('w-ch').value=w.ch;$('w-type').value=w.type;$('w-type').onchange();$('w-src').value=w.src;$('w-prompt').value=w.prompt;$('w-ans').value=w.ans||'';$('w-key').value=w.keyApproach||w.keyIdea||'';$('w-sol').value=w.sol||'';$('w-pitfall').value=w.pitfall||'';$('w-blocker').value=w.blockerNote||'';$('w-variant').value=w.variantNote||'';$('w-concept').value=w.conceptTag||'';
+      ['A','B','C','D','E'].forEach(function(k,i){$('w-opt'+k).value=(w.opts&&w.opts[i])||'';});if(wrTempIdbId){idbDelete(wrTempIdbId);wrTempIdbId='';}$('w-ext-url').value=w.extUrl||'';wrImgData=w.img||'';displayImgRef($('w-img-pv'),wrImgData,true);$('w-img-clear').hidden=!wrImgData;
+      wrPrimaryTag=w.primaryErrorTag||'';wrSecondaryTags=(w.secondaryErrorTags||[]).slice();renderWErrorChips();window.scrollTo({top:0,behavior:'smooth'});
+    };});
+    $('w-list').querySelectorAll('[data-wdel]').forEach(function(b){b.onclick=function(){if(b.dataset.arm==='1'){wrongs=wrongs.filter(function(x){return x.id!==b.dataset.wdel;});saveWrongs();cleanupOrphanMedia().then(updateIdbUsageUI);renderWrongList();renderWrongDashboard();toast('已刪除錯題');}else{b.dataset.arm='1';b.textContent='確認';setTimeout(function(){b.dataset.arm='';b.textContent='刪除';},2500);}};});
   }
-  ['wq','wf-ch','wf-err'].forEach(function(id){ $(id).addEventListener(id==='wq'?'input':'change', renderWrongList); });
-
+  ['wq','wf-ch','wf-err','wf-level','wf-due','wf-archived'].forEach(function(id){$(id).addEventListener(id==='wq'?'input':'change',renderWrongList);});
   $('wd-pool').onchange = refreshWrongDrill; $('wd-ch').onchange = refreshWrongDrill;
   function refreshWrongDrill(){
     var pool=$('wd-pool').value, ch=$('wd-ch').value, now=Date.now();
-    var arr = wrongs.filter(function(w){ return ch==='all'||w.ch===ch; });
-    if(pool==='due') arr = arr.filter(function(w){ return (w.due||0)<=now; });
-    if(pool==='stubborn') arr = arr.filter(function(w){ return (w.lapses||0)>=3; });
-    wrQueue = arr.sort(function(a,b){ return (a.due||0)-(b.due||0); });
+    var arr = wrongs.filter(function(w){ return !w.isArchived&&(ch==='all'||w.ch===ch); });
+    if(pool==='due') arr = arr.filter(function(w){ return w.redoToday||(w.nextReviewAt||w.due||0)<=now; });
+    if(pool==='stubborn') arr = arr.filter(function(w){ return (w.wrongCount||w.lapses||0)>=3; });
+    wrQueue = arr.sort(function(a,b){ return (a.nextReviewAt||a.due||0)-(b.nextReviewAt||b.due||0); });
     wrIdx = 0; renderWrongCard();
   }
   function startWrTimer(){
@@ -2194,6 +2610,7 @@ input:focus,select:focus,textarea:focus{
     var eUrl = safeExtUrl(w.extUrl);
     if(eUrl){ $('wd-ext-link').href=eUrl; $('wd-ext-link').hidden=false; } else { $('wd-ext-link').hidden=true; $('wd-ext-link').removeAttribute('href'); }
     $('wd-key-box').hidden=true; $('wd-sol-box').hidden=true; $('wd-fb').hidden=true;
+    $('wd-sol-btn').textContent='揭曉答案與解析';
     $('wd-err-edit').hidden=true; $('wd-rate').hidden=true; $('wd-next-wrap').hidden=true;
     $('wd-submit').disabled=false;
 
@@ -2220,17 +2637,19 @@ input:focus,select:focus,textarea:focus{
   }
   $('wd-key-btn').onclick = function(){
     var w=wrQueue[wrIdx]; if(!w) return;
-    $('wd-key-box').textContent = '解題提示：' + (w.keyIdea||'此題尚未填寫破題提示');
+    $('wd-key-box').textContent = '解題切入點：' + (w.keyApproach||w.keyIdea||'此題尚未填寫切入點')+(w.blockerNote?'\n當時卡點：'+w.blockerNote:'');
     $('wd-key-box').hidden = false;
   };
   $('wd-sol-btn').onclick = function(){
     var w=wrQueue[wrIdx]; if(!w) return;
-    clearInterval(wrTimer);
-    var s = '正解：'+(w.ans||'（自評）')+(w.sol?'\n\n詳解：\n'+w.sol:'')+(w.pitfall?'\n\n易錯提醒：'+w.pitfall:'');
-    $('wd-sol-box').textContent = s; $('wd-sol-box').hidden = false;
-    $('wd-err-edit').hidden = false;
-    renderErrChips('wd-err-chips', w.errTags||(w.errTags=[]), function(){ saveWrongs(); });
-    $('wd-rate').hidden = false; $('wd-next-wrap').hidden = false;
+    clearInterval(wrTimer); var open=$('wd-sol-box').hidden;
+    $('wd-sol-btn').textContent=open?'收起答案與解析':'揭曉答案與解析';
+    if(!open){$('wd-sol-box').hidden=true;$('wd-rate').hidden=true;$('wd-next-wrap').hidden=true;return;}
+    var s='正解：'+(w.ans||'（自評）')+(w.sol?'\n\n詳解：\n'+w.sol:'')+(w.keyApproach||w.keyIdea?'\n\n解題切入點：'+(w.keyApproach||w.keyIdea):'')+(w.blockerNote?'\n\n當時卡點：'+w.blockerNote:'')+(w.variantNote||w.pitfall?'\n\n同類變形提醒：'+(w.variantNote||w.pitfall):'');
+    $('wd-sol-box').textContent=s;$('wd-sol-box').hidden=false;$('wd-err-edit').hidden=false;
+    if(w.type==='single'||w.type==='multi'){var answers=w.type==='single'?[w.ans]:parseMultiAns(w.ans);$('wd-opts-area').querySelectorAll('.opt').forEach(function(b){if(answers.indexOf(b.dataset.o)>=0)b.classList.add('ok');});}
+    renderPrimaryChips('wd-err-chips',w.primaryErrorTag||'',function(v){w.primaryErrorTag=v;w.secondaryErrorTags=(w.secondaryErrorTags||[]).filter(function(t){return t!==v;});w.errTags=[v].concat(w.secondaryErrorTags).filter(Boolean);saveWrongs();$('wd-err-chips').querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.et===v));});});
+    $('wd-rate').hidden=false;$('wd-next-wrap').hidden=false;
   };
   $('wd-submit').onclick = function(){
     var w=wrQueue[wrIdx]; if(!w) return;
@@ -2240,39 +2659,27 @@ input:focus,select:focus,textarea:focus{
       clearInterval(wrTimer);
       var ok = wrPicked[0]===w.ans;
       fb.hidden=false; fb.className='fb '+(ok?'ok':'bad');
-      fb.textContent = ok ? ('正確，正解：'+w.ans) : ('錯誤（你選 '+wrPicked[0]+'，正解 '+w.ans+'）');
-      $('wd-opts-area').querySelectorAll('.opt').forEach(function(b){
-        b.disabled=true;
-        if(b.dataset.o===w.ans) b.classList.add('ok');
-        else if(b.dataset.o===wrPicked[0]) b.classList.add('bad');
-      });
+      fb.textContent = ok ? '系統判定作答正確。請揭曉解析並選擇自評。' : '系統判定作答不正確。先回想卡點，再揭曉解析。';
+      $('wd-opts-area').querySelectorAll('.opt').forEach(function(b){b.disabled=true;if(b.dataset.o===wrPicked[0]&&!ok)b.classList.add('bad');});
     }else if(w.type==='multi'){
       if(!wrPicked.length){ toast('先勾選選項（或按「完整詳解」直接看答案）'); return; }
       clearInterval(wrTimer);
       var ansArr=parseMultiAns(w.ans), res=scoreMulti(wrPicked, ansArr);
       var pct=Math.round(res.ratio*100);
       fb.hidden=false; fb.className='fb '+(res.k===0?'ok':(res.ratio>0?'warn':'bad'));
-      fb.textContent = (res.k===0?'全對（100%）':'錯 '+res.k+' 個選項 · 大考得分比例 '+pct+'%（'+(res.ratio*5).toFixed(0)+'/5 分）') +
-        '\n正解：'+ansArr.join(',')+(res.missed.length?'｜漏選：'+res.missed.join(','):'')+(res.extra.length?'｜誤選：'+res.extra.join(','):'');
-      $('wd-opts-area').querySelectorAll('.opt').forEach(function(b){
-        b.disabled=true;
-        var o=b.dataset.o, inA=ansArr.indexOf(o)>=0, inP=wrPicked.indexOf(o)>=0;
-        if(inA&&inP) b.classList.add('ok');
-        else if(inA&&!inP) b.classList.add('miss');
-        else if(!inA&&inP) b.classList.add('bad');
-      });
+      fb.textContent = (res.k===0?'系統判定全對。':'系統判定有 '+res.k+' 個選項需修正 · 大考得分比例 '+pct+'%（'+(res.ratio*5).toFixed(0)+'/5 分）')+' 請揭曉解析並自評。';
+      $('wd-opts-area').querySelectorAll('.opt').forEach(function(b){b.disabled=true;if(wrPicked.indexOf(b.dataset.o)>=0&&ansArr.indexOf(b.dataset.o)<0)b.classList.add('bad');});
     }else if(w.type==='fill'){
       var u=$('wd-fill-in').value.trim(); if(!u){ toast('先輸入你的答案'); return; }
       clearInterval(wrTimer);
       var okF=isMathEqual(u,w.ans,[]);
       fb.hidden=false; fb.className='fb '+(okF?'ok':'bad');
-      fb.textContent = okF ? ('正確，正解：'+w.ans) : ('未一致（作答：'+u+'｜正解：'+w.ans+'）');
+      fb.textContent = okF ? '系統判定作答正確。請揭曉解析並選擇自評。' : '系統判定作答不正確。先回想卡點，再揭曉解析。';
     }else{
       clearInterval(wrTimer);
-      fb.hidden=false; fb.className='fb info'; fb.textContent='非選題請展開「完整詳解」，核對步驟後在下方自評。';
+      fb.hidden=false; fb.className='fb info'; fb.textContent='請先嘗試重做，再揭曉答案與解析並自評。';
     }
     $('wd-submit').disabled = true;
-    $('wd-sol-btn').click();
   };
   $('wd-fill-in').addEventListener('keydown', function(e){
     if(e.key==='Enter'){ e.preventDefault(); if(!$('wd-submit').disabled) $('wd-submit').click(); else $('wd-next').click(); }
@@ -2280,20 +2687,50 @@ input:focus,select:focus,textarea:focus{
   document.querySelectorAll('#wd-rate .rate-btn').forEach(function(b){
     b.onclick = function(){
       var w=wrQueue[wrIdx]; if(!w) return;
-      applySM2(w, +b.dataset.wq); saveWrongs();
-      toast('已更新排程，下次複習：'+fmtIv(w.iv));
+      Object.assign(w,transitionWrong(w,b.dataset.wq,Date.now()));
+      var k=dstr(Date.now());log[k]=(log[k]||0)+1;lsSet(K_LOG,JSON.stringify(log));saveWrongs();renderWrongDashboard();renderHome();
+      toast(w.isArchived?'答對，已畢業並移出日常複習':(b.dataset.wq==='good'?'已推進階梯，下次 '+dstr(w.nextReviewAt):'已更新，明日複習'));
       nextWrong();
     };
   });
   $('wd-next').onclick = nextWrong;
   function nextWrong(){ if($('wd-pool').value==='due') refreshWrongDrill(); else { wrIdx=(wrIdx+1)<wrQueue.length?wrIdx+1:0; renderWrongCard(); } }
 
+  function renderWrongDashboard(){
+    var now=Date.now(), dueCount=wrongs.filter(function(w){return !w.isArchived&&(w.nextReviewAt<=now||w.redoToday);}).length;
+    $('wr-due-count').textContent='今日待複習 '+dueCount+' 題';
+    var sums=summarizeWrong(wrongs,$('wr-stats-range').value,now), tagKeys=Object.keys(sums.tags).sort(function(a,b){return sums.tags[b]-sums.tags[a];}), total=tagKeys.reduce(function(n,k){return n+sums.tags[k];},0);
+    $('wr-error-stats').innerHTML=tagKeys.length?tagKeys.map(function(k){return '<button class="btn ghost sm" data-stat-error="'+esc(k)+'" style="text-align:left">'+esc(k)+' · '+sums.tags[k]+' 次（'+Math.round(sums.tags[k]/Math.max(1,total)*100)+'%）</button>';}).join(''):'<span class="hint">這段期間還沒有錯因紀錄。</span>';
+    $('wr-error-stats').querySelectorAll('[data-stat-error]').forEach(function(b){b.onclick=function(){$('wf-err').value=b.dataset.statError;$('wf-ch').value='all';$('wf-level').value='all';$('wf-due').value='all';$('wf-archived').checked=true;document.querySelector('#wr-mode-seg [data-wm="list"]').click();};});
+    var conceptKeys=Object.keys(sums.concepts).sort(function(a,b){return sums.concepts[b]-sums.concepts[a];});
+    $('wr-concept-stats').innerHTML=conceptKeys.length?conceptKeys.map(function(k){return '<button class="btn ghost sm" data-stat-concept="'+esc(k)+'" style="text-align:left">'+esc(k)+' · '+sums.concepts[k]+' 題</button>';}).join(''):'<span class="hint">新增觀念分組後會顯示排行。</span>';
+    $('wr-concept-stats').querySelectorAll('[data-stat-concept]').forEach(function(b){b.onclick=function(){$('wq').value=b.dataset.statConcept;$('wf-ch').value='all';$('wf-err').value='all';$('wf-level').value='all';$('wf-due').value='all';$('wf-archived').checked=true;document.querySelector('#wr-mode-seg [data-wm="list"]').click();};});
+    var groups={};wrongSet();
+    function wrongSet(){wrongs.forEach(function(w){if(w.conceptTag&&!w.isArchived)(groups[w.conceptTag]||(groups[w.conceptTag]=[])).push(w);});}
+    var ready=Object.keys(groups).filter(function(k){return groups[k].length>=3;});
+    $('wr-concept-alerts').innerHTML=ready.map(function(k){return '<div class="fb warn">觀念「'+esc(k)+'」有 '+groups[k].length+' 題未畢業錯題。<button class="btn ghost sm" data-open-concept="'+esc(k)+'">整理觀念卡</button></div>';}).join('');
+    $('wr-concept-alerts').querySelectorAll('[data-open-concept]').forEach(function(b){b.onclick=function(){openConceptCard(b.dataset.openConcept,groups[b.dataset.openConcept]);};});
+    var saved=Object.keys(conceptCards);
+    $('wr-concept-cards').innerHTML=saved.length?saved.map(function(k){var c=conceptCards[k]||{};return '<div class="fb info"><b>'+esc(k)+'</b><div>'+esc(c.traps||'尚未記錄共通陷阱')+'</div><div>'+esc(c.method||'尚未記錄通用解法')+'</div><button class="btn ghost sm" data-edit-concept="'+esc(k)+'">編輯彙整卡</button></div>';}).join(''):'';
+    $('wr-concept-cards').querySelectorAll('[data-edit-concept]').forEach(function(b){b.onclick=function(){openConceptCard(b.dataset.editConcept,groups[b.dataset.editConcept]||[]);};});
+  }
+  $('wr-stats-range').onchange=renderWrongDashboard;
+  $('wr-start-due').onclick=function(){ $('wd-pool').value='due';$('wd-ch').value='all';document.querySelector('#wr-mode-seg [data-wm="drill"]').click(); };
+  $('wr-sprint').onclick=function(){ $('wf-level').value='red';$('wf-err').value='all';$('wf-due').value='all';$('wf-archived').checked=false;document.querySelector('#wr-mode-seg [data-wm="list"]').click(); };
+  function openConceptCard(tag,items){
+    conceptEditing=tag;$('concept-title').textContent='觀念彙整卡：'+tag;
+    $('concept-related').textContent='關聯錯題 '+items.length+' 題，未畢業 '+items.filter(function(w){return !w.isArchived;}).length+' 題。\n'+items.map(function(w,i){return (i+1)+'. '+w.ch+' '+w.prompt;}).join('\n');
+    var card=conceptCards[tag]||{};$('concept-traps').value=card.traps||'';$('concept-method').value=card.method||'';$('concept-editor').hidden=false;$('concept-editor').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  $('concept-save').onclick=function(){if(!conceptEditing)return;conceptCards[conceptEditing]={traps:$('concept-traps').value.trim(),method:$('concept-method').value.trim(),updatedAt:Date.now()};saveConceptCards();$('concept-editor').hidden=true;renderWrongDashboard();toast('觀念彙整卡已儲存');};
+  $('concept-cancel').onclick=function(){$('concept-editor').hidden=true;};
+
   // ================= AI QUESTION BANK =================
   document.querySelectorAll('#ai-mode-seg button').forEach(function(b){
     b.onclick = function(){
       var m=b.dataset.am;
       document.querySelectorAll('#ai-mode-seg button').forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset.am===m)); });
-      $('ap-gen').hidden=(m!=='gen'); $('ap-api').hidden=(m!=='api'); $('ap-imp').hidden=(m!=='imp');
+      $('ap-gen').hidden=(m!=='gen'); $('ap-imp').hidden=(m!=='imp');
       if(m==='imp') renderSavedAi();
     };
   });
@@ -2511,35 +2948,17 @@ input:focus,select:focus,textarea:focus{
   };
   function sendToWrong(q){
     if(wrongs.some(function(x){return x.prompt===q.prompt;})){ toast('錯題本已經有這一題囉'); return; }
-    wrongs.unshift({
+    wrongs.unshift(normalizeWrong({
       id:uid('w'),ch:q.ch||'U01',type:q.type||'fill',src:'AI題庫',prompt:q.prompt,img:'',
       opts:(q.opts||[]).concat(['','','','','']).slice(0,5),ans:q.ans||'',
       keyIdea:q.keyIdea||'',sol:q.sol||'',pitfall:'',errTags:['破題卡住'],
-      reps:0,iv:0,ef:2.5,lapses:0,due:0,ok:0,ng:1,run:0
-    });
-    saveWrongs(); toast('已加入錯題本！可到「錯題重練」反覆練習');
+      reps:0,iv:0,ef:2.5,lapses:0,due:dayStart(Date.now()),ok:0,ng:1,run:0,createdAt:Date.now(),masteryLevel:'red',wrongCount:1
+    }));
+    saveWrongs(); renderWrongDashboard(); toast('已加入紅燈錯題！可到「錯題重練」反覆練習');
   }
   $('ag-to-wrong').onclick = function(){ if(agList[agIdx]) sendToWrong(agList[agIdx]); };
 
-  // AI API Config & Call
-  function syncAiCfgUI(){
-    $('ai-provider').value=aiCfg.provider||'gemini';
-    $('ai-model').value=aiCfg.model||'gemini-2.5-flash';
-    $('ai-base').value=aiCfg.base||'https://api.openai.com/v1/chat/completions';
-    $('ai-key').value=aiCfg.key||'';
-    $('ai-base-wrap').hidden = ($('ai-provider').value!=='openai');
-  }
-  $('ai-provider').onchange = function(){
-    $('ai-base-wrap').hidden = (this.value!=='openai');
-    if(this.value==='gemini' && $('ai-model').value.indexOf('gpt')>=0) $('ai-model').value='gemini-2.5-flash';
-  };
-  $('ai-cfg-save').onclick = function(){
-    aiCfg = {provider:$('ai-provider').value, model:$('ai-model').value.trim(), base:$('ai-base').value.trim(), key:$('ai-key').value.trim()};
-    lsSet(K_AICFG, JSON.stringify(aiCfg)); toast('AI 設定已儲存於本機');
-  };
-  $('ai-cfg-clear').onclick = function(){
-    aiCfg.key=''; $('ai-key').value=''; lsSet(K_AICFG, JSON.stringify(aiCfg)); toast('已清除本機金鑰');
-  };
+  // Prompt & JSON Parser (100% offline / no API keys)
   function buildPrompt(ch,type,diff,n,extra){
     var uName = ch==='all'?'學測數A全範圍':(ch+' '+(UNIT_MAP[ch]||''));
     var tName = type==='multi'?'多選題（5選項 A~E）':type==='single'?'單選題（5選項 A~E）':'選填題';
@@ -2556,57 +2975,17 @@ input:focus,select:focus,textarea:focus{
     if(!Array.isArray(arr)) throw new Error('回傳格式不是 JSON 陣列');
     return arr.map(function(o){
       return {
-        id:uid('ai'),ch:UNIT_MAP[o.chapter]?o.chapter:'U01',type:o.type||'single',src:'AI生成',
+        id:uid('ai'),ch:UNIT_MAP[o.chapter]?o.chapter:'U01',type:o.type||'single',src:'AI題庫',
         prompt:String(o.prompt||'').trim(),opts:Array.isArray(o.options)?o.options.map(String):[],
         ans:String(o.answer||'').trim(),keyIdea:String(o.keyIdea||'').trim(),sol:String(o.solution||'').trim()
       };
     }).filter(function(o){ return !!o.prompt; });
   }
-  $('aa-go').onclick = function(){
-    if(!aiCfg.key){ toast('請先在上方填入 API Key 並按「儲存設定」'); return; }
-    var prompt = buildPrompt($('aa-ch').value,$('aa-type').value,$('aa-diff').value,+$('aa-n').value,$('aa-extra').value.trim());
-    $('aa-go').disabled=true; $('aa-status').textContent='正在向 AI 請求出題中…'; $('aa-res').innerHTML='';
-    var p;
-    if(aiCfg.provider==='gemini'){
-      var url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(aiCfg.model||'gemini-2.5-flash')+':generateContent?key='+encodeURIComponent(aiCfg.key);
-      p = fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.6}})})
-        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-        .then(function(j){ return (j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts[0].text)||''; });
-    }else{
-      p = fetch(aiCfg.base,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+aiCfg.key},body:JSON.stringify({model:aiCfg.model,messages:[{role:'user',content:prompt}],temperature:0.6})})
-        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-        .then(function(j){ return (j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||''; });
-    }
-    p.then(function(txt){
-      var list = extractJsonArr(txt);
-      $('aa-status').textContent='已產生 '+list.length+' 題！可直接點「開始練習」或個別加入收藏／錯題本。';
-      $('aa-res').innerHTML = '<div class="btns" style="margin-bottom:10px"><button class="btn info" id="aa-run-all">立即用這組開始作答</button></div>' +
-        list.map(function(q,i){
-          var saved = aiBank.some(function(x){return x.prompt===q.prompt;});
-          return '<div class="panel" style="padding:12px;margin-bottom:8px"><div class="tag-row"><span class="tag acc">'+q.ch+'</span><span class="tag">'+esc(q.type)+'</span></div><div class="math-txt" style="margin:6px 0">'+esc(q.prompt)+'</div><div class="btns" style="margin-top:6px"><button class="btn ghost sm" data-asv="'+i+'">'+(saved?'<svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2" fill="currentColor"/></svg> 已收藏':'<svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg> 收藏')+'</button><button class="btn warn sm" data-awr="'+i+'">＋ 加入錯題本</button></div></div>';
-        }).join('');
-      $('aa-run-all').onclick=function(){
-        document.querySelector('#ai-mode-seg button[data-am="gen"]').click();
-        startQuizSession(list);
-      };
-      $('aa-res').querySelectorAll('[data-asv]').forEach(function(b){
-        b.onclick=function(){
-          var q=list[+b.dataset.asv];
-          if(!aiBank.some(function(x){return x.prompt===q.prompt;})){ aiBank.unshift(Object.assign({},q,{id:uid('sv')})); saveAiBank(); toast('已收藏'); }
-          else toast('這題已經收藏過囉');
-          b.innerHTML='<svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2" fill="currentColor"/></svg> 已收藏';
-        };
-      });
-      $('aa-res').querySelectorAll('[data-awr]').forEach(function(b){ b.onclick=function(){ sendToWrong(list[+b.dataset.awr]); }; });
-    }).catch(function(err){
-      $('aa-status').textContent='請求失敗：'+err.message+'（請確認 API Key、模型名稱或網路連線，並留意 CORS 限制）';
-    }).finally(function(){ $('aa-go').disabled=false; });
-  };
 
   // Import & Prompt Copy
   $('imp-copy-prompt').onclick = function(){
     var txt = buildPrompt($('imp-ch').value,'single','學測標準難度',+$('imp-n').value,'');
-    if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ toast('已複製出題 Prompt！貼給 AI 產生 JSON 後再貼回來'); });
+    if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ toast('已複製出題指令！產生 JSON 後貼回下方匯入'); });
     else toast('瀏覽器不支援自動複製，請改用手動');
   };
   $('ai-parse-btn').onclick = function(){
@@ -2617,7 +2996,7 @@ input:focus,select:focus,textarea:focus{
         if(!aiBank.some(function(x){return x.prompt===q.prompt;})){ aiBank.unshift(q); added++; }
       });
       saveAiBank(); $('ai-paste').value='';
-      renderSavedAi(); toast('已匯入 '+added+' 題到 AI 題庫（略過 '+(list.length-added)+' 題重複）');
+      renderSavedAi(); toast('已匯入 '+added+' 題到收藏題庫（略過 '+(list.length-added)+' 題重複）');
     }catch(e){ toast('JSON 解析失敗：'+e.message); }
   };
   function renderSavedAi(){
@@ -2625,12 +3004,12 @@ input:focus,select:focus,textarea:focus{
     $('ai-saved-list').innerHTML = aiBank.length ? aiBank.map(function(q,i){
       return '<li><div class="wd"><div class="math-txt" style="font-weight:600">'+esc(q.prompt.slice(0,90))+(q.prompt.length>90?'…':'')+'</div><div class="tag-row"><span class="tag acc">'+q.ch+'</span><span class="tag">'+esc(q.src||'AI')+'</span><span class="tag">正解 '+esc(q.ans)+'</span></div></div>'+
         '<button class="mini" data-sw="'+i+'" title="加入錯題本"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><button class="mini" data-sd="'+i+'" title="刪除"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg></button></li>';
-    }).join('') : '<li class="empty">尚未收藏 AI 題目。</li>';
+    }).join('') : '<li class="empty">尚未收藏題目。在「離線出題」點星號，或由上方貼上 JSON 匯入。</li>';
     $('ai-saved-list').querySelectorAll('[data-sw]').forEach(function(b){ b.onclick=function(){ sendToWrong(aiBank[+b.dataset.sw]); }; });
     $('ai-saved-list').querySelectorAll('[data-sd]').forEach(function(b){ b.onclick=function(){ aiBank.splice(+b.dataset.sd,1); saveAiBank(); renderSavedAi(); toast('已移除'); }; });
   }
   $('ai-practice-saved').onclick = function(){
-    if(!aiBank.length){ toast('目前沒有收藏的 AI 題目'); return; }
+    if(!aiBank.length){ toast('目前沒有收藏的題目'); return; }
     document.querySelector('#ai-mode-seg button[data-am="gen"]').click();
     startQuizSession(shuffle(aiBank));
   };
@@ -2649,13 +3028,17 @@ input:focus,select:focus,textarea:focus{
   document.querySelectorAll('#m-colors .swatch').forEach(function(b){ b.onclick=function(){ prefs.color=b.dataset.color; prefs.ui='crafted-v4'; savePrefs(); applyPrefs(); }; });
   $('m-color-pick').oninput = function(){ prefs.color=this.value; prefs.ui='crafted-v4'; savePrefs(); applyPrefs(); };
   $('m-size').oninput = function(){ prefs.size=+this.value; savePrefs(); applyPrefs(); };
+  $('m-fonts').onclick = function(e){ var b=e.target.closest('.fbtn'); if(!b)return; prefs.font=b.dataset.font; savePrefs(); applyPrefs(); };
+  $('m-online-font').onchange = function(){ prefs.onlineFont=this.checked; savePrefs(); if(prefs.onlineFont) maybeLoadOnlineFont(); };
+  $('m-reset').onclick = function(){ prefs=Object.assign({},DEFAULT_PREFS); savePrefs(); applyPrefs(); toast('已重設為預設外觀與字體'); };
+  $('m-close').onclick = function(){ $('lookModal').hidden=true; };
 
   function calcUsage(){
     var total=0;
     try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf('matha-')===0) total+=(localStorage.getItem(k)||'').length; } }catch(e){}
     return Math.round(total/1024)+' KB';
   }
-  $('btn-backup').onclick = function(){ $('b-usage').textContent=calcUsage(); updateIdbUsageUI(); $('backupModal').hidden=false; };
+  $('btn-backup').onclick = function(){ $('b-usage').textContent=calcUsage(); updateIdbUsageUI(); updateBackupModeUI(); ensureFflate(); $('backupModal').hidden=false; };
   $('b-x').onclick = function(){ $('backupModal').hidden=true; };
   $('backupModal').onclick = function(e){ if(e.target===this) this.hidden=true; };
   function downloadJsonFile(obj, fname){
@@ -2665,47 +3048,220 @@ input:focus,select:focus,textarea:focus{
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1200);
   }
   $('b-exp').onclick = function(){
-    var data = {app:'suji-matha',v:2,withMedia:false,exportedAt:Date.now(),formulas:formulas,wrongs:wrongs,aiBank:aiBank,log:log};
+    var data = {app:'suji-matha',v:2,withMedia:false,exportedAt:Date.now(),formulas:formulas,wrongs:wrongs,aiBank:aiBank,log:log,conceptCards:conceptCards};
     downloadJsonFile(data, 'suji-matha-text-'+dstr(Date.now())+'.json');
-    toast('已下載純文字 JSON 備份（不含附圖與 API Key）');
+    toast('已下載純文字 JSON 備份（不含附圖）');
   };
-  $('b-exp-full').onclick = function(){
-    var btn = this; btn.disabled = true; btn.textContent = '打包圖片中…';
+  // ================= v6: fflate (0.8.4) Binary ZIP Backup Engine =================
+  var FFLATE_CDN_URL = 'https://cdn.jsdelivr.net/npm/fflate@0.8.4/umd/index.min.js';
+  var fflatePromise = null;
+
+  function isFflateReady(){
+    return !!(typeof window !== 'undefined' && window.fflate && typeof window.fflate.zip === 'function' && typeof window.fflate.unzip === 'function' && typeof window.fflate.strToU8 === 'function' && typeof window.fflate.strFromU8 === 'function');
+  }
+  function updateBackupModeUI(){
+    var el = $('b-zip-status'); if(!el) return;
+    if(isFflateReady()) el.textContent = 'fflate 0.8.4（二進位 .zip）';
+    else if(typeof navigator !== 'undefined' && navigator.onLine === false) el.textContent = '離線（自動退回 v2 JSON）';
+    else el.textContent = '按匯出時自動載入／退回 JSON';
+  }
+  function ensureFflate(){
+    if(isFflateReady()){ updateBackupModeUI(); return Promise.resolve(window.fflate); }
+    if(typeof navigator !== 'undefined' && navigator.onLine === false){ updateBackupModeUI(); return Promise.resolve(null); }
+    if(fflatePromise) return fflatePromise;
+    fflatePromise = new Promise(function(resolve){
+      var done = false;
+      function finish(val){ if(done) return; done = true; updateBackupModeUI(); resolve(val); }
+      var timer = setTimeout(function(){ fflatePromise = null; finish(null); }, 8000);
+      var sc = document.createElement('script');
+      sc.src = FFLATE_CDN_URL;
+      sc.async = true;
+      sc.crossOrigin = 'anonymous';
+      sc.onload = function(){ clearTimeout(timer); finish(isFflateReady() ? window.fflate : null); };
+      sc.onerror = function(){ clearTimeout(timer); fflatePromise = null; finish(null); };
+      document.head.appendChild(sc);
+    });
+    return fflatePromise;
+  }
+  function mimeToExt(mime){
+    if(mime === 'image/png') return 'png';
+    if(mime === 'image/webp') return 'webp';
+    if(mime === 'image/gif') return 'gif';
+    return 'jpg';
+  }
+  function extToMime(ext){
+    ext = String(ext || '').toLowerCase();
+    if(ext === 'png') return 'image/png';
+    if(ext === 'webp') return 'image/webp';
+    if(ext === 'gif') return 'image/gif';
+    return 'image/jpeg';
+  }
+  function safeZipId(rawId){
+    return String(rawId || 'img').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64) || 'img';
+  }
+  function downloadBlobFile(blob, fname){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  }
+  function blobToU8(blob){
+    if(blob && typeof blob.arrayBuffer === 'function'){
+      return blob.arrayBuffer().then(function(ab){ return new Uint8Array(ab); });
+    }
+    return new Promise(function(resolve, reject){
+      var r = new FileReader();
+      r.onload = function(){ resolve(new Uint8Array(r.result)); };
+      r.onerror = function(){ reject(r.error); };
+      r.readAsArrayBuffer(blob);
+    });
+  }
+  function exportFullLegacyJson(recs){
     var mediaMap = {};
-    var p = window.indexedDB ? idbGetAll().then(function(arr){
-      var used = {};
-      wrongs.forEach(function(w){ if(isIdbRef(w.img)) used[idbKey(w.img)] = true; });
-      var c = Promise.resolve();
-      arr.forEach(function(rec){
-        if(!rec || !rec.id || !used[rec.id] || !rec.blob) return;
-        c = c.then(function(){
-          return blobToDataUrl(rec.blob).then(function(durl){ mediaMap[rec.id] = durl; });
-        });
+    var c = Promise.resolve();
+    recs.forEach(function(rec){
+      c = c.then(function(){
+        return blobToDataUrl(rec.blob).then(function(durl){ mediaMap[rec.id] = durl; });
       });
-      return c;
-    }) : Promise.resolve();
-    p.then(function(){
-      var data = {app:'suji-matha',v:2,withMedia:true,exportedAt:Date.now(),formulas:formulas,wrongs:wrongs,aiBank:aiBank,log:log,media:mediaMap};
+    });
+    return c.then(function(){
+      var data = {app:'suji-matha',v:2,withMedia:true,exportedAt:Date.now(),formulas:formulas,wrongs:wrongs,aiBank:aiBank,log:log,conceptCards:conceptCards,media:mediaMap};
       downloadJsonFile(data, 'suji-matha-full-'+dstr(Date.now())+'.json');
       var cnt = Object.keys(mediaMap).length;
-      toast('已下載完整含圖備份（共 '+cnt+' 張附圖，不含 API Key）');
+      toast('已下載完整含圖備份 JSON（離線未載入 fflate，共 '+cnt+' 張附圖）');
+    });
+  }
+  $('b-exp-full').onclick = function(){
+    var btn = this; btn.disabled = true; btn.textContent = '打包圖片中…';
+    var usedRecs = [];
+    var gather = window.indexedDB ? idbGetAll().then(function(arr){
+      var used = {};
+      wrongs.forEach(function(w){ if(isIdbRef(w.img)) used[idbKey(w.img)] = true; });
+      arr.forEach(function(rec){
+        if(rec && rec.id && used[rec.id] && rec.blob) usedRecs.push(rec);
+      });
+    }) : Promise.resolve();
+
+    Promise.all([gather, ensureFflate()]).then(function(res){
+      var ff = res[1];
+      if(!ff){
+        return exportFullLegacyJson(usedRecs);
+      }
+      var zipEntries = {}, mediaMeta = {}, usedPaths = {};
+      var c = Promise.resolve();
+      usedRecs.forEach(function(rec){
+        c = c.then(function(){
+          return blobToU8(rec.blob).then(function(u8){
+            var mime = (rec.blob.type && /^image\/(jpeg|png|webp|gif)$/.test(rec.blob.type)) ? rec.blob.type : 'image/jpeg';
+            var ext = mimeToExt(mime);
+            var base = safeZipId(rec.id), path = 'media/' + base + '.' + ext, n = 1;
+            while(usedPaths[path]){ path = 'media/' + base + '_' + (n++) + '.' + ext; }
+            usedPaths[path] = true;
+            mediaMeta[rec.id] = { file: path, mime: mime };
+            // level 0: store already-compressed images directly without wasting CPU
+            zipEntries[path] = [u8, { level: 0 }];
+          });
+        });
+      });
+      return c.then(function(){
+      var data = {app:'suji-matha',v:3,format:'zip',withMedia:true,exportedAt:Date.now(),formulas:formulas,wrongs:wrongs,aiBank:aiBank,log:log,conceptCards:conceptCards,mediaMeta:mediaMeta};
+        zipEntries['data.json'] = [ff.strToU8(JSON.stringify(data)), { level: 6 }];
+        return new Promise(function(resolve, reject){
+          ff.zip(zipEntries, function(err, out){
+            if(err) reject(err);
+            else resolve(out);
+          });
+        }).then(function(zipU8){
+          downloadBlobFile(new Blob([zipU8], { type: 'application/zip' }), 'suji-matha-full-'+dstr(Date.now())+'.zip');
+          toast('已下載完整含圖備份 .zip（共 '+usedRecs.length+' 張附圖）');
+        });
+      });
     }).catch(function(err){
       toast('打包失敗：'+(err&&err.message||'未知錯誤'));
     }).finally(function(){
-      btn.disabled = false; btn.textContent = '匯出完整含圖備份 (v2)';
+      btn.disabled = false; btn.textContent = '匯出完整含圖備份 (.zip)';
     });
   };
+  function restoreParsedData(d, mediaPromise){
+    if(Array.isArray(d.formulas)){ formulas=d.formulas; backfillFormulaTex(); saveFormulas(); }
+    if(Array.isArray(d.wrongs)){ wrongs=d.wrongs.map(normalizeWrong); saveWrongs(); }
+    if(d.conceptCards&&typeof d.conceptCards==='object'){conceptCards=d.conceptCards;saveConceptCards();}
+    if(Array.isArray(d.aiBank)){ aiBank=d.aiBank; saveAiBank(); }
+    if(d.log&&typeof d.log==='object'){ log=d.log; lsSet(K_LOG,JSON.stringify(log)); }
+    return mediaPromise.then(function(imgCnt){
+      migrateLegacyImages();
+      updateIdbUsageUI();
+      $('backupModal').hidden=true; goTab(curTab);
+      toast(imgCnt ? ('備份匯入成功！已還原 '+imgCnt+' 張附圖') : '備份匯入成功！');
+    });
+  }
   $('b-imp-btn').onclick = function(){ $('b-imp-in').click(); };
   $('b-imp-in').onchange = function(){
     var f=this.files[0]; if(!f) return;
+    this.value='';
+    var isZip = /\.zip$/i.test(f.name) || f.type==='application/zip' || f.type==='application/x-zip-compressed';
+    if(isZip){
+      if(f.size > 150 * 1024 * 1024){ toast('ZIP 檔案過大（超過 150 MB）'); return; }
+      ensureFflate().then(function(ff){
+        if(!ff){ toast('目前無法解壓 ZIP：請連網載入 fflate 或改用 JSON 備份'); return; }
+        var r = new FileReader();
+        r.onload = function(e){
+          try{
+            var raw = new Uint8Array(e.target.result);
+            var totalBytes = 0, MAX_TOTAL = 200 * 1024 * 1024, MAX_SINGLE = 60 * 1024 * 1024;
+            ff.unzip(raw, {
+              filter: function(file){
+                var nm = file.name || '';
+                if(!nm || nm.indexOf('..')>=0 || nm[0]==='/' || nm.indexOf('__MACOSX/')===0 || /\/$/.test(nm)) return false;
+                if(nm !== 'data.json' && !/^media\/[^\/\\]+\.(jpg|jpeg|png|webp|gif)$/i.test(nm)) return false;
+                if(typeof file.originalSize === 'number' && file.originalSize > MAX_SINGLE) return false;
+                totalBytes += (file.originalSize || 0);
+                return totalBytes <= MAX_TOTAL;
+              }
+            }, function(err, files){
+              if(err || !files || !files['data.json']){ toast('ZIP 匯入失敗：缺少 data.json 或格式異常'); return; }
+              try{
+                var d = JSON.parse(ff.strFromU8(files['data.json']));
+                var c = Promise.resolve(), okCnt = 0;
+                if(window.indexedDB){
+                  if(d.mediaMeta && typeof d.mediaMeta === 'object'){
+                    Object.keys(d.mediaMeta).forEach(function(id){
+                      var meta = d.mediaMeta[id];
+                      if(!meta || !meta.file || !files[meta.file]) return;
+                      var mime = (meta.mime && /^image\/(jpeg|png|webp|gif)$/.test(meta.mime)) ? meta.mime : extToMime(meta.file.split('.').pop());
+                      var u8 = files[meta.file];
+                      c = c.then(function(){ return idbPutBlob(id, new Blob([u8], {type:mime})).then(function(){ okCnt++; }); }).catch(function(){});
+                    });
+                  }else{
+                    Object.keys(files).forEach(function(nm){
+                      var m = nm.match(/^media\/([^\/\\]+)\.(jpg|jpeg|png|webp|gif)$/i);
+                      if(!m) return;
+                      var u8 = files[nm], mime = extToMime(m[2]);
+                      c = c.then(function(){ return idbPutBlob(m[1], new Blob([u8], {type:mime})).then(function(){ okCnt++; }); }).catch(function(){});
+                    });
+                  }
+                  if(d.media && typeof d.media === 'object'){
+                    Object.keys(d.media).forEach(function(id){
+                      var durl = d.media[id];
+                      if(typeof durl==='string' && durl.indexOf('data:image/')===0){
+                        c = c.then(function(){ return idbPutBlob(id, dataUrlToBlob(durl)).then(function(){ okCnt++; }); }).catch(function(){});
+                      }
+                    });
+                  }
+                }
+                restoreParsedData(d, c.then(function(){ return okCnt; }));
+              }catch(parseErr){ toast('ZIP 匯入失敗：data.json 格式有誤'); }
+            });
+          }catch(zipErr){ toast('ZIP 解壓失敗：檔案損毀或格式不符'); }
+        };
+        r.readAsArrayBuffer(f);
+      });
+      return;
+    }
     var r=new FileReader();
     r.onload=function(e){
       try{
         var d=JSON.parse(e.target.result);
-        if(Array.isArray(d.formulas)){ formulas=d.formulas; saveFormulas(); }
-        if(Array.isArray(d.wrongs)){ wrongs=d.wrongs; saveWrongs(); }
-        if(Array.isArray(d.aiBank)){ aiBank=d.aiBank; saveAiBank(); }
-        if(d.log&&typeof d.log==='object'){ log=d.log; lsSet(K_LOG,JSON.stringify(log)); }
         var mediaPromise = Promise.resolve(0);
         if(d.media && typeof d.media==='object' && window.indexedDB){
           var ids = Object.keys(d.media);
@@ -2718,15 +3274,10 @@ input:focus,select:focus,textarea:focus{
           });
           mediaPromise = c.then(function(){ return okCnt; });
         }
-        mediaPromise.then(function(imgCnt){
-          migrateLegacyImages();
-          updateIdbUsageUI();
-          $('backupModal').hidden=true; goTab(curTab);
-          toast(imgCnt ? ('備份匯入成功！已還原 '+imgCnt+' 張附圖') : '備份匯入成功！');
-        });
+        restoreParsedData(d, mediaPromise);
       }catch(err){ toast('匯入失敗：檔案格式有誤'); }
     };
-    r.readAsText(f); this.value='';
+    r.readAsText(f);
   };
   $('b-reset-f').onclick = function(){
     if(this.dataset.arm==='1'){
@@ -2746,19 +3297,23 @@ input:focus,select:focus,textarea:focus{
   fillUnitSelect('wd-ch',true,'全部單元');
   fillUnitSelect('w-ch',false);
   fillUnitSelect('wf-ch',true,'全部單元');
-  fillUnitSelect('aa-ch',true,'數A全範圍');
   fillUnitSelect('imp-ch',true,'數A全範圍');
-  $('wf-err').innerHTML = '<option value="all">全部錯因</option>' + ERR_TAGS.map(function(t){ return '<option>'+esc(t)+'</option>'; }).join('');
+  $('wf-err').innerHTML = '<option value="all">全部錯因</option>' + ERR_TAGS.map(function(t){ return '<option value="'+esc(t)+'">'+esc(t)+'</option>'; }).join('');
   mountKeypad('ft-pad','ft-in');
   mountKeypad('fm-pad','fm-expr');
   mountKeypad('w-prompt-pad','w-prompt');
   mountKeypad('w-ans-pad','w-ans');
   mountKeypad('wd-pad','wd-fill-in');
   mountKeypad('ag-pad','ag-fill');
-  renderErrChips('w-err-chips', wrSelectedTags);
-  syncAiCfgUI();
+  renderWErrorChips();
+  if($('fm-tex')) $('fm-tex').addEventListener('input', renderTexPreview);
+  buildFontButtons();
   applyPrefs();
+  updateKatexStatusUI();
+  updateBackupModeUI();
+  loadKatex();
   renderHome();
+  renderWrongDashboard();
   window.addEventListener('pageshow', function(){
     try{ prefs = Object.assign({},DEFAULT_PREFS,JSON.parse(lsGet(K_PREFS)||'{}')); if(prefs.ui!=='crafted-v4'){if(['#0f6b4f','#18181b'].indexOf(normHex(prefs.color))>-1)prefs.color='#2f5ec4';if(prefs.mode!=='black')prefs.lastDark='dark';prefs.ui='crafted-v4';} }catch(e){}
     applyPrefs(); renderHome();
@@ -3603,8 +4158,9 @@ input:focus,select:focus,textarea:focus{
 
   migrateLegacyImages();
   updateIdbUsageUI();
-  window.SujiMathA = {goTab:goTab,version:'4.0.0-crafted'};
+  window.SujiMathA = {goTab:goTab,version:'6.0.0-crafted'};
 })();
 </script>
 </body>
 </html>
+
